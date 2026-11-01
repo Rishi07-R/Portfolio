@@ -124,9 +124,9 @@ export default function Contact() {
   const currentMailtoUrl = constructMailtoUrl();
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 bg-dark-950 overflow-hidden font-sans">
+    <section id="contact" className="relative py-24 sm:py-32 bg-[#0E1426] overflow-hidden font-sans">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-violet-600/15 to-cyan-500/15 blur-[150px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-[#A78BFA]/10 to-[#7DD3FC]/10 blur-[150px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -137,9 +137,9 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-mono mb-3"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#151C2E] border border-white/10 text-[#7DD3FC] text-xs font-mono mb-3"
           >
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+            <Sparkles className="w-3.5 h-3.5 text-[#7DD3FC]" />
             <span>START A CONVERSATION</span>
           </motion.div>
 
@@ -148,9 +148,9 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight"
+            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#F1F5F9] tracking-tight"
           >
-            Let's Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-purple-300 to-cyan-300">Together.</span>
+            Let's Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A78BFA] via-[#C4B5FD] to-[#7DD3FC]">Together.</span>
           </motion.h2>
 
           <motion.p
@@ -158,7 +158,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-slate-300 text-sm sm:text-base max-w-xl mt-4 font-normal leading-relaxed"
+            className="text-[#94A3B8] text-sm sm:text-base max-w-xl mt-4 font-normal leading-relaxed"
           >
             "Have an interesting idea or exciting opportunity? I'd love to connect and explore what we can create."
           </motion.p>
@@ -176,34 +176,34 @@ export default function Contact() {
             className="lg:col-span-5 space-y-6"
           >
             {/* Status Card */}
-            <div className="rounded-3xl p-6 sm:p-8 bg-dark-900/80 backdrop-blur-xl border border-white/5 relative overflow-hidden shadow-xl">
+            <div className="rounded-3xl p-6 sm:p-8 bg-[#151C2E] backdrop-blur-xl border border-white/10 relative overflow-hidden shadow-xl shadow-black/20">
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
                   Open for Collaborations
                 </span>
               </div>
-              <h3 className="font-heading font-bold text-xl sm:text-2xl text-white mb-2">
+              <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#F1F5F9] mb-2">
                 Let's discuss tech, projects, or creative engineering.
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal mb-6">
+              <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed font-normal mb-6">
                 Based in Bengaluru, India. Whether you want to discuss AI/ML projects, web platforms, or explore ideas, feel free to reach out.
               </p>
 
               {/* Direct email display with copy button */}
-              <div className="p-3.5 rounded-2xl bg-dark-950/90 border border-white/10 flex items-center justify-between gap-3">
+              <div className="p-3.5 rounded-2xl bg-[#1B2438] border border-white/[0.06] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
+                  <Mail className="w-4 h-4 text-[#7DD3FC] shrink-0" />
                   <div className="truncate">
-                    <span className="text-[10px] uppercase font-mono text-slate-500 block">Direct Email</span>
-                    <span className="text-xs sm:text-sm text-slate-200 font-mono truncate block">
+                    <span className="text-[10px] uppercase font-mono text-[#94A3B8] block">Direct Email</span>
+                    <span className="text-xs sm:text-sm text-[#F1F5F9] font-mono truncate block">
                       {personalInfo.email}
                     </span>
                   </div>
                 </div>
                 <button
                   onClick={handleCopyEmail}
-                  className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-mono transition-colors shrink-0 flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#151C2E] hover:bg-white/10 text-[#94A3B8] hover:text-[#F1F5F9] border border-white/10 text-xs font-mono transition-colors shrink-0 flex items-center gap-1"
                   title="Copy email to clipboard"
                 >
                   {copiedEmail ? (
@@ -228,18 +228,18 @@ export default function Contact() {
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 rounded-2xl bg-dark-900/60 hover:bg-dark-850/80 border border-white/5 hover:border-violet-500/40 transition-all duration-300 group flex items-center justify-between"
+                className="p-4 rounded-2xl bg-[#151C2E] hover:bg-[#1B2438] border border-white/10 hover:border-white/20 transition-all duration-300 group flex items-center justify-between shadow-md"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
-                    <Github className="w-5 h-5 text-violet-300" />
+                  <div className="w-10 h-10 rounded-xl bg-[#1B2438] border border-white/10 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
+                    <Github className="w-5 h-5 text-[#A78BFA]" />
                   </div>
                   <div>
-                    <span className="font-heading font-semibold text-sm text-white block">GitHub</span>
-                    <span className="text-[11px] font-mono text-slate-400">@Rishi07-R</span>
+                    <span className="font-heading font-semibold text-sm text-[#F1F5F9] block">GitHub</span>
+                    <span className="text-[11px] font-mono text-[#94A3B8]">@Rishi07-R</span>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <ArrowUpRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#7DD3FC] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </a>
 
               {/* LinkedIn */}
@@ -247,18 +247,18 @@ export default function Contact() {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 rounded-2xl bg-dark-900/60 hover:bg-dark-850/80 border border-white/5 hover:border-cyan-500/40 transition-all duration-300 group flex items-center justify-between"
+                className="p-4 rounded-2xl bg-[#151C2E] hover:bg-[#1B2438] border border-white/10 hover:border-white/20 transition-all duration-300 group flex items-center justify-between shadow-md"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
-                    <Linkedin className="w-5 h-5 text-cyan-300" />
+                  <div className="w-10 h-10 rounded-xl bg-[#1B2438] border border-white/10 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
+                    <Linkedin className="w-5 h-5 text-[#7DD3FC]" />
                   </div>
                   <div>
-                    <span className="font-heading font-semibold text-sm text-white block">LinkedIn</span>
-                    <span className="text-[11px] font-mono text-slate-400">rishi-preetham-46b632314</span>
+                    <span className="font-heading font-semibold text-sm text-[#F1F5F9] block">LinkedIn</span>
+                    <span className="text-[11px] font-mono text-[#94A3B8]">rishi-preetham-46b632314</span>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <ArrowUpRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#7DD3FC] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </a>
             </div>
           </motion.div>
@@ -271,14 +271,14 @@ export default function Contact() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-7"
           >
-            <div className="relative rounded-3xl p-6 sm:p-8 lg:p-10 bg-dark-900/90 backdrop-blur-2xl border border-violet-500/20 shadow-2xl shadow-violet-950/30">
+            <div className="relative rounded-3xl p-6 sm:p-8 lg:p-10 bg-[#151C2E] backdrop-blur-2xl border border-white/10 shadow-2xl shadow-black/30">
               
               <div className="mb-6 pb-4 border-b border-white/10 flex justify-between items-center">
                 <div>
-                  <h3 className="font-heading font-bold text-xl text-white">Send a Message</h3>
-                  <p className="text-xs text-slate-400 font-mono mt-0.5">Directly connected to {personalInfo.email}</p>
+                  <h3 className="font-heading font-bold text-xl text-[#F1F5F9]">Send a Message</h3>
+                  <p className="text-xs text-[#94A3B8] font-mono mt-0.5">Directly connected to {personalInfo.email}</p>
                 </div>
-                <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20 flex items-center gap-1.5">
+                <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#1B2438] text-rose-300 border border-white/10 flex items-center gap-1.5">
                   <GmailIcon className="w-3.5 h-3.5 text-rose-400" />
                   Gmail Integrated
                 </span>
@@ -286,14 +286,14 @@ export default function Contact() {
 
               {status === 'success' ? (
                 <div className="py-10 flex flex-col items-center text-center space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-lg shadow-emerald-950/40">
+                  <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-lg shadow-black/40">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h4 className="font-heading font-bold text-2xl text-white">Gmail Compose Opened!</h4>
-                  <p className="text-sm text-slate-300 max-w-md font-normal leading-relaxed">
-                    A Gmail composition tab has been launched with your message pre-filled for <strong className="text-cyan-300 font-medium">{personalInfo.email}</strong>.
+                  <h4 className="font-heading font-bold text-2xl text-[#F1F5F9]">Gmail Compose Opened!</h4>
+                  <p className="text-sm text-[#94A3B8] max-w-md font-normal leading-relaxed">
+                    A Gmail composition tab has been launched with your message pre-filled for <strong className="text-[#7DD3FC] font-medium">{personalInfo.email}</strong>.
                   </p>
-                  <p className="text-xs text-slate-400 font-mono">
+                  <p className="text-xs text-[#94A3B8] font-mono">
                     If your browser prevented the popup from opening automatically, use the buttons below:
                   </p>
                   <div className="pt-2 flex flex-wrap gap-3 justify-center">
@@ -301,19 +301,19 @@ export default function Contact() {
                       href={currentGmailUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-2.5 rounded-xl font-medium text-xs bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-md shadow-rose-950/40 flex items-center gap-2"
+                      className="px-5 py-2.5 rounded-xl font-medium text-xs bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-md shadow-black/40 flex items-center gap-2"
                     >
                       <GmailIcon className="w-4 h-4" /> Open in Gmail
                     </a>
                     <a
                       href={currentMailtoUrl}
-                      className="px-5 py-2.5 rounded-xl font-medium text-xs bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 flex items-center gap-1.5 transition-colors"
+                      className="px-5 py-2.5 rounded-xl font-medium text-xs bg-[#1B2438] hover:bg-[#232E47] text-[#F1F5F9] border border-white/10 flex items-center gap-1.5 transition-colors"
                     >
-                      <Mail className="w-4 h-4 text-cyan-400" /> Default Mail Client
+                      <Mail className="w-4 h-4 text-[#7DD3FC]" /> Default Mail Client
                     </a>
                     <button
                       onClick={resetForm}
-                      className="px-4 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition-colors"
+                      className="px-4 py-2.5 rounded-xl text-xs font-medium text-[#94A3B8] hover:text-[#F1F5F9] transition-colors"
                     >
                       Write Another Note
                     </button>
@@ -325,8 +325,8 @@ export default function Contact() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Name */}
                     <div>
-                      <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">
-                        Your Name <span className="text-violet-400">*</span>
+                      <label className="block text-xs font-sans font-medium text-[#F1F5F9] mb-1.5">
+                        Your Name <span className="text-[#A78BFA]">*</span>
                       </label>
                       <input
                         type="text"
@@ -334,10 +334,10 @@ export default function Contact() {
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="e.g. Alex Morgan"
-                        className={`w-full px-4 py-3 rounded-xl bg-dark-950/80 border text-sm text-white placeholder-slate-600 focus:outline-none transition-all ${
+                        className={`w-full px-4 py-3 rounded-xl bg-[#0B1020] border text-sm text-[#F1F5F9] placeholder-slate-500 focus:outline-none transition-all ${
                           errors.name
                             ? 'border-rose-500/60 focus:border-rose-500 ring-1 ring-rose-500/20'
-                            : 'border-white/10 focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/20'
+                            : 'border-white/10 focus:border-[#7DD3FC]/60 focus:ring-1 focus:ring-[#7DD3FC]/20'
                         }`}
                       />
                       {errors.name && (
@@ -349,8 +349,8 @@ export default function Contact() {
 
                     {/* Email */}
                     <div>
-                      <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">
-                        Your Email Address <span className="text-violet-400">*</span>
+                      <label className="block text-xs font-sans font-medium text-[#F1F5F9] mb-1.5">
+                        Your Email Address <span className="text-[#A78BFA]">*</span>
                       </label>
                       <input
                         type="email"
@@ -358,10 +358,10 @@ export default function Contact() {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="alex@domain.com"
-                        className={`w-full px-4 py-3 rounded-xl bg-dark-950/80 border text-sm text-white placeholder-slate-600 focus:outline-none transition-all ${
+                        className={`w-full px-4 py-3 rounded-xl bg-[#0B1020] border text-sm text-[#F1F5F9] placeholder-slate-500 focus:outline-none transition-all ${
                           errors.email
                             ? 'border-rose-500/60 focus:border-rose-500 ring-1 ring-rose-500/20'
-                            : 'border-white/10 focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/20'
+                            : 'border-white/10 focus:border-[#7DD3FC]/60 focus:ring-1 focus:ring-[#7DD3FC]/20'
                         }`}
                       />
                       {errors.email && (
@@ -374,8 +374,8 @@ export default function Contact() {
 
                   {/* Subject */}
                   <div>
-                    <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">
-                      Subject <span className="text-violet-400">*</span>
+                    <label className="block text-xs font-sans font-medium text-[#F1F5F9] mb-1.5">
+                      Subject <span className="text-[#A78BFA]">*</span>
                     </label>
                     <input
                       type="text"
@@ -383,10 +383,10 @@ export default function Contact() {
                       value={formData.subject}
                       onChange={handleChange}
                       placeholder="Project Inquiry / Tech Collaboration"
-                      className={`w-full px-4 py-3 rounded-xl bg-dark-950/80 border text-sm text-white placeholder-slate-600 focus:outline-none transition-all ${
+                      className={`w-full px-4 py-3 rounded-xl bg-[#0B1020] border text-sm text-[#F1F5F9] placeholder-slate-500 focus:outline-none transition-all ${
                         errors.subject
                           ? 'border-rose-500/60 focus:border-rose-500 ring-1 ring-rose-500/20'
-                          : 'border-white/10 focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/20'
+                          : 'border-white/10 focus:border-[#7DD3FC]/60 focus:ring-1 focus:ring-[#7DD3FC]/20'
                       }`}
                     />
                     {errors.subject && (
@@ -398,8 +398,8 @@ export default function Contact() {
 
                   {/* Message */}
                   <div>
-                    <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">
-                      Message <span className="text-violet-400">*</span>
+                    <label className="block text-xs font-sans font-medium text-[#F1F5F9] mb-1.5">
+                      Message <span className="text-[#A78BFA]">*</span>
                     </label>
                     <textarea
                       rows={5}
@@ -407,10 +407,10 @@ export default function Contact() {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Share details about what you'd like to build or discuss..."
-                      className={`w-full px-4 py-3 rounded-xl bg-dark-950/80 border text-sm text-white placeholder-slate-600 focus:outline-none transition-all resize-none ${
+                      className={`w-full px-4 py-3 rounded-xl bg-[#0B1020] border text-sm text-[#F1F5F9] placeholder-slate-500 focus:outline-none transition-all resize-none ${
                         errors.message
                           ? 'border-rose-500/60 focus:border-rose-500 ring-1 ring-rose-500/20'
-                          : 'border-white/10 focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/20'
+                          : 'border-white/10 focus:border-[#7DD3FC]/60 focus:ring-1 focus:ring-[#7DD3FC]/20'
                       }`}
                     />
                     {errors.message && (
@@ -420,12 +420,12 @@ export default function Contact() {
                     )}
                   </div>
 
-                  {/* Submit Button with Gmail Integration */}
+                  {/* Submit Button with Gmail Integration (Lavender primary action) */}
                   <div className="pt-2">
                     <button
                       type="submit"
                       disabled={status === 'loading'}
-                      className="w-full py-3.5 px-6 rounded-xl font-medium text-sm bg-gradient-to-r from-red-600 via-rose-600 to-violet-600 hover:from-red-500 hover:to-violet-500 text-white shadow-xl shadow-rose-950/40 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2 group"
+                      className="w-full py-3.5 px-6 rounded-xl font-medium text-sm bg-gradient-to-r from-[#A78BFA] via-[#818CF8] to-[#6366F1] hover:from-[#9677FA] hover:to-[#4F46E5] text-white shadow-xl shadow-[#A78BFA]/20 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2 group"
                     >
                       {status === 'loading' ? (
                         <>
@@ -440,7 +440,7 @@ export default function Contact() {
                         </>
                       )}
                     </button>
-                    <p className="text-[11px] text-slate-400 font-mono text-center mt-2">
+                    <p className="text-[11px] text-[#94A3B8] font-mono text-center mt-2">
                       Pre-fills directly to {personalInfo.email}
                     </p>
                   </div>

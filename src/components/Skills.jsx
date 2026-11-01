@@ -104,10 +104,10 @@ export default function Skills() {
   const [hoveredSkill, setHoveredSkill] = useState(null);
 
   return (
-    <section id="skills" className="relative py-24 sm:py-32 bg-dark-900 overflow-hidden font-sans">
+    <section id="skills" className="relative py-24 sm:py-32 bg-[#0E1426] overflow-hidden font-sans">
       {/* Background ambient gradient lighting */}
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-violet-600/10 blur-[140px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute bottom-10 left-10 w-[450px] h-[450px] bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#A78BFA]/8 blur-[140px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute bottom-10 left-10 w-[450px] h-[450px] bg-[#7DD3FC]/8 blur-[130px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -117,9 +117,9 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-mono mb-3"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#151C2E] border border-white/10 text-[#7DD3FC] text-xs font-mono mb-3"
           >
-            <Zap className="w-3.5 h-3.5 text-cyan-400" />
+            <Zap className="w-3.5 h-3.5 text-[#7DD3FC]" />
             <span>CORE TOOLKIT & CAPABILITIES</span>
           </motion.div>
 
@@ -128,9 +128,9 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight"
+            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#F1F5F9] tracking-tight"
           >
-            Technologies I <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-violet-400">Work With.</span>
+            Technologies I <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A78BFA] to-[#7DD3FC]">Work With.</span>
           </motion.h2>
 
           <motion.p
@@ -138,7 +138,7 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-slate-400 text-sm sm:text-base max-w-2xl mt-4 leading-relaxed font-normal"
+            className="text-[#94A3B8] text-sm sm:text-base max-w-2xl mt-4 leading-relaxed font-normal"
           >
             Modern languages, libraries, and developer tools powering my software projects and explorations.
           </motion.p>
@@ -147,7 +147,7 @@ export default function Skills() {
         {/* 4 Skill Categories Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {skillsData.map((category, catIndex) => {
-            const isVioletTheme = catIndex % 2 === 0;
+            const isLavender = catIndex % 2 === 0;
 
             return (
               <motion.div
@@ -156,34 +156,30 @@ export default function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.6, delay: catIndex * 0.12 }}
-                className={`group relative rounded-3xl p-6 sm:p-8 bg-dark-950/70 backdrop-blur-xl border transition-all duration-300 ${
-                  isVioletTheme
-                    ? 'border-violet-500/20 hover:border-violet-500/40 shadow-xl hover:shadow-violet-950/30'
-                    : 'border-cyan-500/20 hover:border-cyan-500/40 shadow-xl hover:shadow-cyan-950/30'
-                }`}
+                className="group relative rounded-3xl p-6 sm:p-8 bg-[#151C2E] border border-white/10 hover:border-white/20 shadow-xl shadow-black/20 transition-all duration-300"
               >
                 {/* Category Header */}
                 <div className="flex items-start justify-between mb-6 pb-4 border-b border-white/5">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className={`text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full ${
-                        isVioletTheme ? 'bg-violet-500/10 text-violet-300 border border-violet-500/20' : 'bg-cyan-500/10 text-cyan-300 border border-cyan-500/20'
+                      <span className={`text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full border border-white/10 ${
+                        isLavender ? 'bg-[#1B2438] text-[#A78BFA]' : 'bg-[#1B2438] text-[#7DD3FC]'
                       }`}>
                         Category 0{catIndex + 1}
                       </span>
                     </div>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl text-white tracking-tight">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#F1F5F9] tracking-tight">
                       {category.category}
                     </h3>
-                    <p className="text-xs text-slate-400 mt-1 font-normal">
+                    <p className="text-xs text-[#94A3B8] mt-1 font-normal">
                       {category.description}
                     </p>
                   </div>
 
-                  <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 border ${
-                    isVioletTheme
-                      ? 'bg-violet-600/15 border-violet-500/30 text-violet-300'
-                      : 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300'
+                  <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 border border-white/10 ${
+                    isLavender
+                      ? 'bg-[#1B2438] text-[#A78BFA]'
+                      : 'bg-[#1B2438] text-[#7DD3FC]'
                   }`}>
                     {catIndex === 0 && <Terminal className="w-5 h-5" />}
                     {catIndex === 1 && <Layers className="w-5 h-5" />}
@@ -200,17 +196,17 @@ export default function Skills() {
                       onMouseEnter={() => setHoveredSkill(skill.name)}
                       onMouseLeave={() => setHoveredSkill(null)}
                       whileHover={{ scale: 1.02 }}
-                      className="p-3.5 rounded-2xl bg-dark-900/90 border border-white/5 hover:border-white/15 transition-all duration-200 flex items-center gap-3.5 group/item cursor-default"
+                      className="p-3.5 rounded-2xl bg-[#1B2438] border border-white/[0.06] hover:border-white/15 transition-all duration-200 flex items-center gap-3.5 group/item cursor-default"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-dark-950 flex items-center justify-center border border-white/10 group-hover/item:border-violet-400/40 shadow-sm shrink-0 transition-colors">
+                      <div className="w-10 h-10 rounded-xl bg-[#0B1020] flex items-center justify-center border border-white/10 group-hover/item:border-[#A78BFA]/40 shadow-sm shrink-0 transition-colors">
                         <TechIcon name={skill.name} className="w-5 h-5" />
                       </div>
 
                       <div className="flex flex-col min-w-0">
-                        <span className="font-medium text-sm text-slate-100 group-hover/item:text-white transition-colors truncate">
+                        <span className="font-medium text-sm text-[#F1F5F9] group-hover/item:text-white transition-colors truncate">
                           {skill.name}
                         </span>
-                        <span className="text-[11px] text-slate-400 font-mono truncate">
+                        <span className="text-[11px] text-[#94A3B8] font-mono truncate">
                           {skill.tag}
                         </span>
                       </div>
@@ -219,9 +215,9 @@ export default function Skills() {
                 </div>
 
                 {/* Subtle bottom indicator */}
-                <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-[#94A3B8]">
                   <span>Standard Toolchain</span>
-                  <span className="text-slate-400 font-mono">{category.skills.length} Technologies</span>
+                  <span className="text-[#94A3B8] font-mono">{category.skills.length} Technologies</span>
                 </div>
               </motion.div>
             );
@@ -233,13 +229,13 @@ export default function Skills() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-12 p-4 rounded-2xl bg-gradient-to-r from-dark-950 via-dark-850 to-dark-950 border border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3 text-center sm:text-left"
+          className="mt-12 p-4 rounded-2xl bg-[#151C2E] border border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-[#94A3B8] gap-3 text-center sm:text-left"
         >
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span className="w-2 h-2 rounded-full bg-[#7DD3FC]"></span>
             <span>Committed to clean syntax, modular component architecture, and modern best practices.</span>
           </div>
-          <span className="font-mono text-slate-400 text-[11px]">No arbitrary proficiency scores • Real practical code</span>
+          <span className="font-mono text-[#94A3B8] text-[11px]">No arbitrary proficiency scores • Real practical code</span>
         </motion.div>
 
       </div>

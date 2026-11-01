@@ -61,26 +61,26 @@ export default function CustomCursor() {
     <>
       {/* Central pointer dot */}
       <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-50 rounded-full bg-cyan-400 mix-blend-screen"
+        className="pointer-events-none fixed top-0 left-0 z-50 rounded-full bg-[#7DD3FC]"
         animate={{
-          x: mousePosition.x - 4,
-          y: mousePosition.y - 4,
+          x: mousePosition.x - 3.5,
+          y: mousePosition.y - 3.5,
           scale: isHovered ? 0 : 1,
         }}
         transition={{ type: 'spring', damping: 30, stiffness: 400, mass: 0.1 }}
-        style={{ width: 8, height: 8 }}
+        style={{ width: 7, height: 7 }}
       />
 
       {/* Outer fluid trailing ring */}
       <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-50 rounded-full border border-violet-400/50 mix-blend-screen shadow-[0_0_15px_rgba(139,92,246,0.4)]"
+        className="pointer-events-none fixed top-0 left-0 z-50 rounded-full border border-[#A78BFA]/30"
         animate={{
-          x: mousePosition.x - (isHovered ? 24 : 16),
-          y: mousePosition.y - (isHovered ? 24 : 16),
-          width: isHovered ? 48 : 32,
-          height: isHovered ? 48 : 32,
-          borderColor: isHovered ? 'rgba(34, 211, 238, 0.8)' : 'rgba(139, 92, 246, 0.5)',
-          backgroundColor: isHovered ? 'rgba(34, 211, 238, 0.1)' : 'transparent',
+          x: mousePosition.x - (isHovered ? 22 : 15),
+          y: mousePosition.y - (isHovered ? 22 : 15),
+          width: isHovered ? 44 : 30,
+          height: isHovered ? 44 : 30,
+          borderColor: isHovered ? 'rgba(125, 211, 252, 0.45)' : 'rgba(167, 139, 250, 0.25)',
+          backgroundColor: isHovered ? 'rgba(125, 211, 252, 0.05)' : 'transparent',
         }}
         transition={{ type: 'spring', damping: 25, stiffness: 250, mass: 0.2 }}
       />

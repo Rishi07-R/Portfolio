@@ -3,7 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 
-// Animated geometric core with wireframe + glowing inner core + orbital rings
+// Animated geometric core with Midnight Luxury palette (Muted Lavender & Soft Blue)
 function FuturisticCore({ mouse }) {
   const meshRef = useRef();
   const innerRef = useRef();
@@ -13,101 +13,104 @@ function FuturisticCore({ mouse }) {
   useFrame((state, delta) => {
     const time = state.clock.getElapsedTime();
 
-    // Subtle floating & rotation
+    // Elegant subtle floating & rotation
     if (meshRef.current) {
-      meshRef.current.rotation.x = time * 0.15 + mouse.current[1] * 0.4;
-      meshRef.current.rotation.y = time * 0.25 + mouse.current[0] * 0.4;
+      meshRef.current.rotation.x = time * 0.12 + mouse.current[1] * 0.3;
+      meshRef.current.rotation.y = time * 0.18 + mouse.current[0] * 0.3;
     }
 
     if (innerRef.current) {
-      innerRef.current.rotation.x = -time * 0.2;
-      innerRef.current.rotation.y = -time * 0.3;
-      const scale = 1 + Math.sin(time * 2) * 0.05;
+      innerRef.current.rotation.x = -time * 0.15;
+      innerRef.current.rotation.y = -time * 0.22;
+      const scale = 1 + Math.sin(time * 1.5) * 0.04;
       innerRef.current.scale.set(scale, scale, scale);
     }
 
     if (ringRef1.current) {
-      ringRef1.current.rotation.x = Math.PI / 3 + Math.sin(time * 0.5) * 0.2;
-      ringRef1.current.rotation.y = time * 0.4;
+      ringRef1.current.rotation.x = Math.PI / 3 + Math.sin(time * 0.4) * 0.15;
+      ringRef1.current.rotation.y = time * 0.3;
     }
 
     if (ringRef2.current) {
-      ringRef2.current.rotation.x = -Math.PI / 4 + Math.cos(time * 0.4) * 0.2;
-      ringRef2.current.rotation.y = -time * 0.3;
+      ringRef2.current.rotation.x = -Math.PI / 4 + Math.cos(time * 0.35) * 0.15;
+      ringRef2.current.rotation.y = -time * 0.22;
     }
   });
 
   return (
     <group>
-      {/* Outer futuristic icosahedron wireframe */}
+      {/* Outer elegant icosahedron wireframe (Muted Lavender) */}
       <mesh ref={meshRef}>
         <icosahedronGeometry args={[2.2, 1]} />
         <meshStandardMaterial
-          color="#a855f7"
+          color="#A78BFA"
           wireframe
           transparent
-          opacity={0.65}
-          roughness={0.2}
-          metalness={0.9}
-          emissive="#7c3aed"
-          emissiveIntensity={0.6}
+          opacity={0.45}
+          roughness={0.3}
+          metalness={0.7}
+          emissive="#6D28D9"
+          emissiveIntensity={0.25}
         />
       </mesh>
 
-      {/* Inner glowing faceted core */}
+      {/* Inner glowing faceted core (Soft Blue) */}
       <mesh ref={innerRef}>
         <octahedronGeometry args={[1.2, 0]} />
         <meshStandardMaterial
-          color="#06b6d4"
+          color="#7DD3FC"
           wireframe={false}
-          roughness={0.1}
-          metalness={0.8}
-          emissive="#06b6d4"
-          emissiveIntensity={0.8}
+          roughness={0.2}
+          metalness={0.6}
+          emissive="#0284C7"
+          emissiveIntensity={0.3}
           transparent
-          opacity={0.7}
+          opacity={0.55}
         />
       </mesh>
 
-      {/* Orbital tech ring 1 (Cyan) */}
+      {/* Orbital tech ring 1 (Soft Blue) */}
       <mesh ref={ringRef1}>
-        <torusGeometry args={[2.8, 0.02, 16, 100]} />
+        <torusGeometry args={[2.8, 0.016, 16, 100]} />
         <meshStandardMaterial
-          color="#22d3ee"
-          emissive="#06b6d4"
-          emissiveIntensity={1.2}
-          roughness={0.1}
+          color="#7DD3FC"
+          emissive="#38BDF8"
+          emissiveIntensity={0.4}
+          roughness={0.2}
+          transparent
+          opacity={0.75}
         />
       </mesh>
 
-      {/* Orbital tech ring 2 (Violet) */}
+      {/* Orbital tech ring 2 (Muted Lavender) */}
       <mesh ref={ringRef2}>
-        <torusGeometry args={[3.2, 0.025, 16, 100]} />
+        <torusGeometry args={[3.2, 0.018, 16, 100]} />
         <meshStandardMaterial
-          color="#c084fc"
-          emissive="#a855f7"
-          emissiveIntensity={1.2}
-          roughness={0.1}
+          color="#A78BFA"
+          emissive="#8B5CF6"
+          emissiveIntensity={0.4}
+          roughness={0.2}
+          transparent
+          opacity={0.75}
         />
       </mesh>
     </group>
   );
 }
 
-// Particle field surrounding the core
-function ParticleField({ count = 180 }) {
+// Minimal, elegant particle field
+function ParticleField({ count = 90 }) {
   const pointsRef = useRef();
 
   const [positions, colors] = useMemo(() => {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
 
-    const color1 = new THREE.Color('#8b5cf6'); // Violet
-    const color2 = new THREE.Color('#06b6d4'); // Cyan
-    const color3 = new THREE.Color('#f472b6'); // Pink accent
+    const colorLavender = new THREE.Color('#A78BFA'); // Muted Lavender
+    const colorSoftBlue = new THREE.Color('#7DD3FC'); // Soft Blue
 
     for (let i = 0; i < count; i++) {
-      const radius = 3.5 + Math.random() * 5.5;
+      const radius = 3.6 + Math.random() * 4.8;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(Math.random() * 2 - 1);
 
@@ -115,8 +118,8 @@ function ParticleField({ count = 180 }) {
       pos[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
       pos[i * 3 + 2] = radius * Math.cos(phi);
 
-      // Random blend between violet and cyan
-      const mixedColor = Math.random() > 0.5 ? color1.clone().lerp(color2, Math.random()) : color3;
+      // Subtle blend between lavender and soft blue
+      const mixedColor = colorLavender.clone().lerp(colorSoftBlue, Math.random());
       col[i * 3] = mixedColor.r;
       col[i * 3 + 1] = mixedColor.g;
       col[i * 3 + 2] = mixedColor.b;
@@ -126,8 +129,8 @@ function ParticleField({ count = 180 }) {
 
   useFrame((state) => {
     if (pointsRef.current) {
-      pointsRef.current.rotation.y = state.clock.getElapsedTime() * 0.04;
-      pointsRef.current.rotation.x = Math.sin(state.clock.getElapsedTime() * 0.02) * 0.1;
+      pointsRef.current.rotation.y = state.clock.getElapsedTime() * 0.025;
+      pointsRef.current.rotation.x = Math.sin(state.clock.getElapsedTime() * 0.015) * 0.08;
     }
   });
 
@@ -148,10 +151,10 @@ function ParticleField({ count = 180 }) {
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.06}
+        size={0.045}
         vertexColors
         transparent
-        opacity={0.8}
+        opacity={0.45}
         blending={THREE.AdditiveBlending}
         sizeAttenuation
       />
@@ -164,13 +167,13 @@ function FallbackHologram() {
   return (
     <div className="relative w-72 h-72 sm:w-88 sm:h-88 mx-auto flex items-center justify-center">
       {/* Outer pulsing ring */}
-      <div className="absolute inset-0 rounded-full border border-violet-500/40 animate-spin-very-slow shadow-[0_0_50px_rgba(139,92,246,0.3)]"></div>
-      <div className="absolute inset-4 rounded-full border border-cyan-400/40 animate-pulse-slow"></div>
+      <div className="absolute inset-0 rounded-full border border-[#A78BFA]/30 animate-spin-very-slow shadow-[0_0_30px_rgba(167,139,250,0.15)]"></div>
+      <div className="absolute inset-4 rounded-full border border-[#7DD3FC]/30 animate-pulse-slow"></div>
       
       {/* Inner glowing core */}
-      <div className="relative w-40 h-40 rounded-full bg-gradient-to-tr from-violet-600/30 via-cyan-500/20 to-purple-800/40 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-[0_0_40px_rgba(6,182,212,0.4)]">
-        <div className="w-24 h-24 rounded-full border border-dashed border-cyan-300 animate-spin" style={{ animationDuration: '12s' }}></div>
-        <div className="absolute font-heading font-bold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-300">
+      <div className="relative w-40 h-40 rounded-full bg-gradient-to-tr from-[#151C2E] via-[#1B2438] to-[#151C2E] backdrop-blur-md border border-white/10 flex items-center justify-center shadow-[0_0_30px_rgba(125,211,252,0.15)]">
+        <div className="w-24 h-24 rounded-full border border-dashed border-[#7DD3FC]/40 animate-spin" style={{ animationDuration: '18s' }}></div>
+        <div className="absolute font-heading font-bold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-[#A78BFA] to-[#7DD3FC]">
           RP
         </div>
       </div>
@@ -213,19 +216,19 @@ export default function Scene3D() {
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         className="w-full h-full"
       >
-        <ambientLight intensity={0.6} />
-        {/* Violet key light */}
-        <pointLight position={[5, 5, 5]} intensity={2.5} color="#c084fc" />
-        {/* Cyan rim light */}
-        <pointLight position={[-5, -4, -3]} intensity={3} color="#22d3ee" />
-        {/* Soft center spotlight */}
-        <spotLight position={[0, 6, 2]} angle={0.6} penumbra={0.8} intensity={1.5} color="#ffffff" />
+        <ambientLight intensity={0.5} />
+        {/* Soft Lavender key light */}
+        <pointLight position={[5, 5, 5]} intensity={1.5} color="#A78BFA" />
+        {/* Soft Blue rim light */}
+        <pointLight position={[-5, -4, -3]} intensity={1.8} color="#7DD3FC" />
+        {/* Gentle center light */}
+        <spotLight position={[0, 6, 2]} angle={0.6} penumbra={0.9} intensity={1} color="#F1F5F9" />
 
-        <Float speed={1.8} rotationIntensity={0.6} floatIntensity={0.8}>
+        <Float speed={1.2} rotationIntensity={0.4} floatIntensity={0.5}>
           <FuturisticCore mouse={mouse} />
         </Float>
 
-        <ParticleField count={180} />
+        <ParticleField count={90} />
       </Canvas>
     </div>
   );
