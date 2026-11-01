@@ -73,6 +73,8 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <p className="text-slate-400 text-xs mt-1">{personalInfo.location}</p>
               </div>
               <div className="text-xs font-mono text-slate-400 space-y-1 bg-dark-950/60 p-3 rounded-xl border border-white/5">
+                <div>Email: <a href={`mailto:${personalInfo.email}`} className="text-cyan-400 hover:underline">{personalInfo.email}</a></div>
+                <div>LinkedIn: <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">linkedin.com/in/rishi-preetham-46b632314</a></div>
                 <div>GitHub: <a href={personalInfo.github} target="_blank" rel="noreferrer" className="text-violet-400 hover:underline">{personalInfo.github}</a></div>
                 <div>Status: <span className="text-emerald-400">Available for Opportunities</span></div>
               </div>

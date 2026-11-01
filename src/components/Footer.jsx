@@ -58,7 +58,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-xl bg-dark-900 border border-white/10 hover:border-cyan-500/40 hover:text-white flex items-center justify-center transition-colors"
-                aria-label="LinkedIn Profile (Placeholder)"
+                aria-label="LinkedIn Profile"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
@@ -66,7 +66,7 @@ export default function Footer() {
               <a
                 href={`mailto:${personalInfo.email}`}
                 className="w-9 h-9 rounded-xl bg-dark-900 border border-white/10 hover:border-violet-500/40 hover:text-white flex items-center justify-center transition-colors"
-                aria-label="Email Direct (Placeholder)"
+                aria-label="Email Rishi Preetham"
               >
                 <Mail className="w-4 h-4" />
               </a>

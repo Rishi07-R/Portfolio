@@ -187,9 +187,6 @@ export default function Contact() {
                   )}
                 </button>
               </div>
-              <div className="text-[10px] font-mono text-slate-500 mt-2 text-right">
-                [Email address placeholder]
-              </div>
             </div>
 
             {/* Social Links Cards */}
@@ -226,15 +223,11 @@ export default function Contact() {
                   </div>
                   <div>
                     <span className="font-heading font-semibold text-sm text-white block">LinkedIn</span>
-                    <span className="text-[11px] font-mono text-slate-400">Rishi Preetham</span>
+                    <span className="text-[11px] font-mono text-slate-400">rishi-preetham-46b632314</span>
                   </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </a>
-            </div>
-
-            <div className="text-[11px] font-mono text-slate-400 px-2">
-              * LinkedIn and Email placeholders ready to be updated with Rishi's direct URLs.
             </div>
           </motion.div>
 

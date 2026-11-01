@@ -5,8 +5,8 @@ export const personalInfo = {
   shortIntro: "I'm a Computer Science and Engineering student passionate about software development, web technologies, and building meaningful digital experiences. I enjoy exploring new technologies, solving problems, and transforming ideas into functional applications.",
   heroSubtext: "Building digital experiences, exploring emerging technologies, and turning ideas into reality.",
   location: "Bengaluru, Karnataka, India",
-  email: "rishi.preetham.dev@example.com", // [Editable Placeholder] Replace with actual email
-  linkedin: "https://linkedin.com/in/rishi-preetham", // [Editable Placeholder] Replace with actual LinkedIn profile URL
+  email: "rishipreethamacharaya@gmail.com",
+  linkedin: "https://www.linkedin.com/in/rishi-preetham-46b632314/",
   github: "https://github.com/Rishi07-R",
   availability: "Available for Projects & Tech Collaborations",
   aboutIntro: "I'm Rishi Preetham, a Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning. My journey started with a Diploma in Computer Science and Engineering, and I'm currently pursuing my B.Tech at REVA University.\n\nI'm passionate about software development, programming, web technologies, and exploring innovative ideas. I enjoy building practical applications, learning new technologies, and improving my problem-solving skills through hands-on development."
