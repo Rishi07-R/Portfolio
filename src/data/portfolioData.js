@@ -91,7 +91,7 @@ export const projectsData = [
       "Supabase cloud backend integration (Planned)"
     ],
     liveUrl: null,
-    githubUrl: "https://github.com/Rishi07-R/skillswap", // Manually assigned GitHub repository URL
+    githubUrl: "https://github.com/Rishi07-R/SkillSwap-website",
     status: "In Development",
     developmentNote: "Created using Google Antigravity",
     badgeColor: "violet",
@@ -114,11 +114,32 @@ export const projectsData = [
       "Realistic ticket confirmation & mock pass preview"
     ],
     liveUrl: null,
-    githubUrl: "https://github.com/Rishi07-R/ipl-ticket-booking", // Manually assigned GitHub repository URL
+    githubUrl: "https://github.com/Rishi07-R/iplTB--",
     status: "Prototype Project",
     badgeColor: "cyan",
     accentColor: "#06b6d4",
     highlightStat: "Cricket UI Simulation"
+  }
+];
+
+export const otherRepositories = [
+  {
+    title: "Heart-Health-Predictor",
+    description: "A machine learning model and diagnostic application to analyze health indicators and predict cardiac risk.",
+    tags: ["Python", "Machine Learning", "Health Tech"],
+    githubUrl: "https://github.com/Rishi07-R/Heart-Health-Predictor"
+  },
+  {
+    title: "AI-alphabet-recognizer",
+    description: "An AI system exploring pattern recognition and computer vision to identify and classify alphabetic gestures/characters.",
+    tags: ["Python", "AI", "Computer Vision"],
+    githubUrl: "https://github.com/Rishi07-R/AI-alphabet-recognizer"
+  },
+  {
+    title: "Ride-Rent",
+    description: "A web application concept for vehicle renting and mobility booking with interactive fleet browsing.",
+    tags: ["JavaScript", "Web Tech", "Frontend"],
+    githubUrl: "https://github.com/Rishi07-R/Ride-Rent"
   }
 ];
 

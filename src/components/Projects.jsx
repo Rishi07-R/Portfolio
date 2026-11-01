@@ -10,7 +10,7 @@ import {
   Clock,
   ArrowUpRight
 } from 'lucide-react';
-import { projectsData } from '../data/portfolioData';
+import { projectsData, otherRepositories } from '../data/portfolioData';
 import ProjectMockup from './ProjectMockup';
 
 export default function Projects() {
@@ -195,6 +195,93 @@ export default function Projects() {
               </motion.article>
             );
           })}
+        </div>
+
+        {/* Other Public Repositories Grid */}
+        <div className="mt-24 sm:mt-32">
+          <div className="flex flex-col items-center text-center mb-12">
+            <h3 className="font-heading font-bold text-2xl sm:text-3xl text-white tracking-tight">
+              Other Public <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">Repositories</span>
+            </h3>
+            <p className="text-slate-400 text-xs sm:text-sm max-w-xl mt-2 font-normal">
+              Additional machine learning models, AI systems, and web projects from my GitHub profile.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {otherRepositories.map((repo, idx) => (
+              <motion.div
+                key={repo.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="rounded-2xl p-6 bg-dark-900/60 backdrop-blur-xl border border-white/5 hover:border-violet-500/30 transition-all duration-300 flex flex-col justify-between group shadow-lg"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-9 h-9 rounded-xl bg-violet-600/10 border border-violet-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform">
+                      <Github className="w-4 h-4" />
+                    </div>
+                    <a
+                      href={repo.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-400 hover:text-cyan-300 transition-colors p-1"
+                      aria-label={`View ${repo.title} on GitHub`}
+                    >
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  </div>
+
+                  <h4 className="font-heading font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition-colors tracking-tight">
+                    {repo.title}
+                  </h4>
+
+                  <p className="text-xs sm:text-sm text-slate-300 font-normal leading-relaxed mt-2 mb-4">
+                    {repo.description}
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/5 mb-4">
+                    {repo.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.03] text-slate-400 border border-white/5"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <a
+                    href={repo.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl text-xs font-medium bg-white/[0.03] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/10 hover:border-violet-500/30 transition-all"
+                  >
+                    <Github className="w-3.5 h-3.5 text-violet-400" />
+                    <span>View Repository</span>
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* GitHub Profile Banner */}
+          <div className="mt-10 text-center">
+            <a
+              href="https://github.com/Rishi07-R"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-dark-900 border border-white/10 hover:border-cyan-400/40 transition-all shadow-md group"
+            >
+              <Github className="w-4 h-4 text-cyan-400" />
+              <span>Explore all repositories on @Rishi07-R</span>
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          </div>
         </div>
 
       </div>
