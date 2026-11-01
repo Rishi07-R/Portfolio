@@ -15,7 +15,7 @@ import { educationData } from '../data/portfolioData';
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-24 sm:py-32 bg-dark-900 overflow-hidden">
+    <section id="education" className="relative py-24 sm:py-32 bg-dark-900 overflow-hidden font-sans">
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 right-0 w-[450px] h-[450px] bg-violet-600/10 blur-[130px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 left-10 w-[400px] h-[400px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
@@ -40,7 +40,7 @@ export default function Education() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight uppercase"
+            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight"
           >
             My Academic <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-violet-400">Journey.</span>
           </motion.h2>
@@ -50,7 +50,7 @@ export default function Education() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-slate-400 text-sm sm:text-base max-w-xl mt-4"
+            className="text-slate-400 text-sm sm:text-base max-w-xl mt-4 leading-relaxed font-normal"
           >
             Rigorous technical programs advancing from foundational computer science into artificial intelligence and machine learning.
           </motion.p>
@@ -89,7 +89,7 @@ export default function Education() {
                       <div className={`flex items-center gap-2 mb-3 flex-wrap ${
                         isEven ? 'sm:justify-end' : 'sm:justify-start'
                       }`}>
-                        <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-semibold">
+                        <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-medium">
                           {item.badge}
                         </span>
                         <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
@@ -98,15 +98,15 @@ export default function Education() {
                       </div>
 
                       {/* Institution Name */}
-                      <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight group-hover:text-cyan-300 transition-colors">
+                      <h3 className="font-heading font-bold text-xl sm:text-2xl text-white tracking-tight group-hover:text-cyan-300 transition-colors">
                         {item.institution}
                       </h3>
 
                       {/* Qualification & Specialization */}
-                      <div className="mt-2 text-sm font-semibold text-violet-300">
+                      <div className="mt-2 text-sm font-semibold text-violet-300 font-sans">
                         {item.qualification}
                       </div>
-                      <div className="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">
+                      <div className="text-xs sm:text-sm text-slate-300 font-normal mt-0.5">
                         {item.specialization}
                       </div>
 
@@ -119,7 +119,7 @@ export default function Education() {
                       </div>
 
                       {/* Description */}
-                      <p className="mt-4 text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+                      <p className="mt-4 text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
                         {item.description}
                       </p>
 
@@ -128,7 +128,7 @@ export default function Education() {
                         isEven ? 'sm:items-end' : 'sm:items-start'
                       }`}>
                         {item.highlights.map((hl, hIdx) => (
-                          <div key={hIdx} className={`flex items-start gap-2 text-xs text-slate-300 ${
+                          <div key={hIdx} className={`flex items-start gap-2 text-xs text-slate-300 font-normal ${
                             isEven ? 'sm:flex-row-reverse sm:text-right' : 'text-left'
                           }`}>
                             <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />

@@ -21,7 +21,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen pt-28 pb-16 flex flex-col justify-center items-center overflow-hidden bg-grid-pattern"
+      className="relative min-h-screen pt-28 pb-16 flex flex-col justify-center items-center overflow-hidden bg-grid-pattern font-sans"
     >
       {/* Ambient background glows */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[750px] h-[350px] bg-gradient-to-tr from-violet-600/15 via-purple-600/10 to-cyan-500/15 blur-[120px] rounded-full pointer-events-none -z-10" />
@@ -44,56 +44,56 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
               </span>
-              <span className="tracking-widest uppercase text-[11px] font-semibold text-cyan-300">
+              <span className="tracking-wider uppercase text-[11px] font-semibold text-cyan-300">
                 HELLO, I'M
               </span>
             </motion.div>
 
-            {/* Main Name Heading */}
+            {/* Main Name Heading (Space Grotesk, elegant, non-stretched) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h1 className="font-display font-extrabold tracking-tight text-4xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-[0.95] text-white">
+              <h1 className="font-heading font-bold text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-tight leading-[1.05]">
                 Rishi <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-purple-300 to-cyan-300 drop-shadow-[0_0_35px_rgba(139,92,246,0.35)]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-purple-300 to-cyan-300">
                   Preetham
                 </span>
               </h1>
             </motion.div>
 
-            {/* Animated Professional Title */}
+            {/* Professional Title (Inter / Space Grotesk) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.35 }}
               className="mt-4 flex items-center gap-2 sm:gap-3 flex-wrap justify-center lg:justify-start"
             >
-              <span className="font-mono text-sm sm:text-base md:text-lg font-semibold text-slate-200">
+              <span className="font-sans text-sm sm:text-base md:text-lg font-medium text-slate-200">
                 Developer.
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
-              <span className="font-mono text-sm sm:text-base md:text-lg font-semibold text-violet-300">
+              <span className="font-sans text-sm sm:text-base md:text-lg font-medium text-violet-300">
                 Creator.
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-              <span className="font-mono text-sm sm:text-base md:text-lg font-semibold text-cyan-300">
+              <span className="font-sans text-sm sm:text-base md:text-lg font-medium text-cyan-300">
                 Problem Solver.
               </span>
             </motion.div>
 
-            {/* Introduction paragraph */}
+            {/* Introduction paragraph (Inter) */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="mt-6 text-slate-300 text-sm sm:text-base md:text-lg max-w-xl leading-relaxed font-light"
+              className="mt-6 text-slate-300 text-sm sm:text-base md:text-lg max-w-xl leading-relaxed font-normal"
             >
               {personalInfo.heroSubtext}
             </motion.p>
 
-            {/* Location & Academic Note */}
+            {/* Location & Academic Note (JetBrains Mono) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -108,7 +108,7 @@ export default function Hero() {
               <span className="text-violet-400">REVA University</span>
             </motion.div>
 
-            {/* Action Buttons */}
+            {/* Action Buttons (Inter) */}
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
@@ -118,7 +118,7 @@ export default function Hero() {
               {/* Explore My Work */}
               <button
                 onClick={() => scrollToSection('projects')}
-                className="group relative px-6 py-3 rounded-xl font-semibold text-sm text-white overflow-hidden shadow-lg shadow-violet-950/40 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+                className="group relative px-6 py-3 rounded-xl font-medium text-sm text-white overflow-hidden shadow-lg shadow-violet-950/40 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-600 group-hover:opacity-90 transition-opacity"></div>
                 <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-violet-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -131,7 +131,7 @@ export default function Hero() {
               {/* Let's Connect */}
               <button
                 onClick={() => scrollToSection('contact')}
-                className="px-6 py-3 rounded-xl font-semibold text-sm text-slate-200 bg-dark-900/90 hover:bg-dark-800 border border-violet-500/30 hover:border-cyan-400/50 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-md flex items-center gap-2 group"
+                className="px-6 py-3 rounded-xl font-medium text-sm text-slate-200 bg-dark-900/90 hover:bg-dark-850 border border-violet-500/30 hover:border-cyan-400/50 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-md flex items-center gap-2 group"
               >
                 <Send className="w-4 h-4 text-cyan-400 group-hover:translate-x-0.5 transition-transform" />
                 <span>Let's Connect</span>
@@ -140,7 +140,7 @@ export default function Hero() {
               {/* Download Resume */}
               <button
                 onClick={() => setResumeOpen(true)}
-                className="px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-violet-400/40 transition-all duration-300 flex items-center gap-2"
+                className="px-5 py-3 rounded-xl font-medium text-xs sm:text-sm text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-violet-400/40 transition-all duration-300 flex items-center gap-2"
               >
                 <FileDown className="w-4 h-4 text-violet-400" />
                 <span>Download Resume</span>

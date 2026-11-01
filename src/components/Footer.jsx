@@ -18,7 +18,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-dark-950 border-t border-white/5 pt-16 pb-12 overflow-hidden text-slate-400">
+    <footer className="relative bg-dark-950 border-t border-white/5 pt-16 pb-12 overflow-hidden text-slate-400 font-sans">
       {/* Ambient background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-32 bg-violet-600/10 blur-[100px] pointer-events-none" />
 
@@ -29,16 +29,16 @@ export default function Footer() {
           <div className="md:col-span-5 flex flex-col space-y-4">
             <div className="flex items-center gap-3">
               <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600/20 to-cyan-500/20 border border-violet-500/30 shadow-md shadow-violet-900/30">
-                <span className="font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400 text-sm">
+                <span className="font-heading font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400 text-sm">
                   {personalInfo.monogram}
                 </span>
               </div>
-              <span className="font-display font-bold text-lg text-white tracking-wide">
+              <span className="font-heading font-semibold text-lg text-white tracking-tight">
                 {personalInfo.name}
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed font-light">
+            <p className="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed font-normal">
               Computer Science & Engineering student specializing in AI & ML, software development, and modern web applications. Based in Bengaluru, Karnataka, India.
             </p>
 
@@ -83,7 +83,7 @@ export default function Footer() {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-slate-400 hover:text-cyan-300 transition-colors py-1 flex items-center gap-1.5"
+                  className="text-slate-400 hover:text-cyan-300 transition-colors py-1 flex items-center gap-1.5 font-normal"
                 >
                   <span className="w-1 h-1 rounded-full bg-slate-600"></span>
                   <span>{item.name}</span>
@@ -117,7 +117,7 @@ export default function Footer() {
           </div>
           <div className="flex items-center gap-1 text-[11px]">
             <span>Crafted with</span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400 font-bold">React, Three.js & Tailwind</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400 font-semibold">React, Three.js & Tailwind</span>
           </div>
         </div>
       </div>

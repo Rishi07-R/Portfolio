@@ -42,7 +42,7 @@ export default function App() {
           >
             <div className="flex flex-col items-center gap-4">
               <div className="relative flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600/20 to-cyan-500/20 border border-violet-500/40 shadow-2xl shadow-violet-900/50">
-                <span className="font-display font-extrabold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-300 animate-pulse">
+                <span className="font-heading font-bold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-300 animate-pulse">
                   RP
                 </span>
                 <div className="absolute inset-0 rounded-2xl border border-cyan-400/30 animate-ping opacity-25"></div>

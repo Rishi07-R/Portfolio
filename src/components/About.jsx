@@ -17,7 +17,7 @@ import { personalInfo } from '../data/portfolioData';
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24 sm:py-32 bg-dark-950 overflow-hidden">
+    <section id="about" className="relative py-24 sm:py-32 bg-dark-950 overflow-hidden font-sans">
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-violet-600/10 blur-[130px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
@@ -41,7 +41,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight uppercase"
+            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight"
           >
             Beyond the <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-300">Code.</span>
           </motion.h2>
@@ -51,7 +51,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-slate-400 text-sm sm:text-base max-w-2xl mt-4"
+            className="text-slate-400 text-sm sm:text-base max-w-2xl mt-4 leading-relaxed font-normal"
           >
             A blend of academic rigor, self-directed exploration, and a passion for engineering functional software.
           </motion.p>
@@ -80,9 +80,9 @@ export default function About() {
                     <span className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-cyan-400"></span>
                     <span className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-violet-400"></span>
 
-                    {/* Monogram Silhouette */}
+                    {/* Monogram Silhouette (Space Grotesk) */}
                     <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-violet-600/20 to-cyan-500/20 border border-violet-500/30 flex items-center justify-center shadow-inner mb-3">
-                      <span className="font-display font-black text-3xl text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-300">
+                      <span className="font-heading font-bold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-300">
                         RP
                       </span>
                     </div>
@@ -99,7 +99,7 @@ export default function About() {
 
                 {/* Identity beneath photo */}
                 <div className="text-center mt-6">
-                  <h3 className="font-display font-bold text-xl text-white">
+                  <h3 className="font-heading font-bold text-xl text-white">
                     {personalInfo.name}
                   </h3>
                   <p className="text-xs font-mono text-cyan-400 mt-1">
@@ -111,23 +111,23 @@ export default function About() {
                   </p>
                 </div>
 
-                {/* Quick Info Grid */}
+                {/* Quick Info Grid (JetBrains Mono labels) */}
                 <div className="w-full mt-6 grid grid-cols-2 gap-2 pt-6 border-t border-white/10 text-left">
                   <div className="bg-dark-950/60 p-3 rounded-xl border border-white/5">
                     <span className="text-[10px] uppercase font-mono text-slate-500 block">Degree</span>
-                    <span className="text-xs font-bold text-slate-200">B.Tech (AI & ML)</span>
+                    <span className="text-xs font-semibold text-slate-200">B.Tech (AI & ML)</span>
                   </div>
                   <div className="bg-dark-950/60 p-3 rounded-xl border border-white/5">
                     <span className="text-[10px] uppercase font-mono text-slate-500 block">Institution</span>
-                    <span className="text-xs font-bold text-slate-200">REVA University</span>
+                    <span className="text-xs font-semibold text-slate-200">REVA University</span>
                   </div>
                   <div className="bg-dark-950/60 p-3 rounded-xl border border-white/5">
                     <span className="text-[10px] uppercase font-mono text-slate-500 block">Foundation</span>
-                    <span className="text-xs font-bold text-slate-200">NMIT (Diploma CSE)</span>
+                    <span className="text-xs font-semibold text-slate-200">NMIT (Diploma CSE)</span>
                   </div>
                   <div className="bg-dark-950/60 p-3 rounded-xl border border-white/5">
                     <span className="text-[10px] uppercase font-mono text-slate-500 block">Specialization</span>
-                    <span className="text-xs font-bold text-cyan-400">Software & Web</span>
+                    <span className="text-xs font-semibold text-cyan-400">Software & Web</span>
                   </div>
                 </div>
 
@@ -143,21 +143,21 @@ export default function About() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-7 flex flex-col space-y-6"
           >
-            {/* Direct Prompt Introduction */}
+            {/* Direct Prompt Introduction (Inter) */}
             <div className="glass-panel rounded-2xl p-6 sm:p-8 space-y-4 relative">
               <div className="absolute top-4 right-4 text-violet-500/20">
                 <Terminal className="w-12 h-12" />
               </div>
-              <h3 className="font-display font-bold text-lg sm:text-xl text-white flex items-center gap-2">
+              <h3 className="font-heading font-bold text-lg sm:text-xl text-white flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-violet-400"></span>
                 The Journey & Mindset
               </h3>
               
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
                 I'm Rishi Preetham, a Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning. My journey started with a Diploma in Computer Science and Engineering, and I'm currently pursuing my B.Tech at REVA University.
               </p>
               
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
                 I'm passionate about software development, programming, web technologies, and exploring innovative ideas. I enjoy building practical applications, learning new technologies, and improving my problem-solving skills through hands-on development.
               </p>
             </div>
@@ -169,10 +169,10 @@ export default function About() {
                 <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/30 flex items-center justify-center text-violet-400 mb-3">
                   <Cpu className="w-5 h-5" />
                 </div>
-                <h4 className="font-display font-bold text-white text-base mb-1.5">
+                <h4 className="font-heading font-bold text-white text-base mb-1.5">
                   Technical Interests
                 </h4>
-                <ul className="text-xs text-slate-300 space-y-2">
+                <ul className="text-xs text-slate-300 space-y-2 font-normal">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
                     <span>Artificial Intelligence & Machine Learning foundations</span>
@@ -193,10 +193,10 @@ export default function About() {
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-3">
                   <Code2 className="w-5 h-5" />
                 </div>
-                <h4 className="font-display font-bold text-white text-base mb-1.5">
+                <h4 className="font-heading font-bold text-white text-base mb-1.5">
                   Software Development
                 </h4>
-                <ul className="text-xs text-slate-300 space-y-2">
+                <ul className="text-xs text-slate-300 space-y-2 font-normal">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-violet-400 shrink-0 mt-0.5" />
                     <span>Dynamic, responsive frontends with React & Vite</span>

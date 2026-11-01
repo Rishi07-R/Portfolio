@@ -55,7 +55,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 pt-4 pb-2 pointer-events-none transition-all duration-300">
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 pt-4 pb-2 pointer-events-none transition-all duration-300 font-sans">
       <motion.nav
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -76,14 +76,14 @@ export default function Navbar() {
           className="group flex items-center gap-3 focus:outline-none"
         >
           <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600/20 to-cyan-500/20 border border-violet-500/30 group-hover:border-cyan-400/60 transition-all duration-300 shadow-lg shadow-violet-900/30">
-            <span className="font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400 tracking-tighter text-sm">
+            <span className="font-heading font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400 text-sm">
               {personalInfo.monogram}
             </span>
             <div className="absolute inset-0 rounded-xl bg-violet-500/10 opacity-0 group-hover:opacity-100 transition-opacity blur-sm" />
           </div>
 
           <div className="flex flex-col">
-            <span className="font-display font-bold text-sm tracking-wide text-white group-hover:text-cyan-300 transition-colors">
+            <span className="font-heading font-semibold text-sm tracking-tight text-white group-hover:text-cyan-300 transition-colors">
               {personalInfo.name}
             </span>
             <span className="text-[10px] tracking-wider uppercase text-slate-400 flex items-center gap-1 font-mono">
@@ -93,7 +93,7 @@ export default function Navbar() {
           </div>
         </a>
 
-        {/* Desktop Nav Items */}
+        {/* Desktop Nav Items (Inter) */}
         <div className="hidden md:flex items-center gap-1 bg-dark-950/50 p-1.5 rounded-xl border border-white/5">
           {navItems.map((item) => {
             const isActive = activeSection === item.href.substring(1);
@@ -101,7 +101,7 @@ export default function Navbar() {
               <button
                 key={item.name}
                 onClick={() => scrollTo(item.href)}
-                className={`relative px-3.5 py-1.5 rounded-lg text-xs font-medium tracking-wide transition-all duration-200 ${
+                className={`relative px-3.5 py-1.5 rounded-lg text-xs font-medium tracking-normal transition-all duration-200 ${
                   isActive
                     ? 'text-white font-semibold'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
@@ -120,11 +120,11 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Action Button & Mobile Toggle */}
+        {/* Action Button & Mobile Toggle (Inter) */}
         <div className="flex items-center gap-3">
           <button
             onClick={() => scrollTo('#contact')}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-400 text-white shadow-lg shadow-violet-600/25 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] group"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-400 text-white shadow-lg shadow-violet-600/25 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] group"
           >
             <span>Let's Talk</span>
             <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -173,7 +173,7 @@ export default function Navbar() {
               <div className="pt-3 mt-2 border-t border-white/10 flex flex-col gap-2">
                 <button
                   onClick={() => scrollTo('#contact')}
-                  className="w-full py-2.5 rounded-xl text-center text-sm font-semibold bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-md shadow-violet-600/30"
+                  className="w-full py-2.5 rounded-xl text-center text-sm font-medium bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-md shadow-violet-600/30"
                 >
                   Let's Connect
                 </button>

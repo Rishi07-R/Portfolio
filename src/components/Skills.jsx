@@ -104,7 +104,7 @@ export default function Skills() {
   const [hoveredSkill, setHoveredSkill] = useState(null);
 
   return (
-    <section id="skills" className="relative py-24 sm:py-32 bg-dark-900 overflow-hidden">
+    <section id="skills" className="relative py-24 sm:py-32 bg-dark-900 overflow-hidden font-sans">
       {/* Background ambient gradient lighting */}
       <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-violet-600/10 blur-[140px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 left-10 w-[450px] h-[450px] bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none -z-10" />
@@ -128,7 +128,7 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight uppercase"
+            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight"
           >
             Technologies I <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-violet-400">Work With.</span>
           </motion.h2>
@@ -138,7 +138,7 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-slate-400 text-sm sm:text-base max-w-2xl mt-4"
+            className="text-slate-400 text-sm sm:text-base max-w-2xl mt-4 leading-relaxed font-normal"
           >
             Modern languages, libraries, and developer tools powering my software projects and explorations.
           </motion.p>
@@ -172,10 +172,10 @@ export default function Skills() {
                         Category 0{catIndex + 1}
                       </span>
                     </div>
-                    <h3 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl text-white tracking-tight">
                       {category.category}
                     </h3>
-                    <p className="text-xs text-slate-400 mt-1">
+                    <p className="text-xs text-slate-400 mt-1 font-normal">
                       {category.description}
                     </p>
                   </div>
@@ -207,7 +207,7 @@ export default function Skills() {
                       </div>
 
                       <div className="flex flex-col min-w-0">
-                        <span className="font-semibold text-sm text-slate-100 group-hover/item:text-white transition-colors truncate">
+                        <span className="font-medium text-sm text-slate-100 group-hover/item:text-white transition-colors truncate">
                           {skill.name}
                         </span>
                         <span className="text-[11px] text-slate-400 font-mono truncate">
@@ -221,7 +221,7 @@ export default function Skills() {
                 {/* Subtle bottom indicator */}
                 <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-500">
                   <span>Standard Toolchain</span>
-                  <span className="text-slate-400 font-sans">{category.skills.length} Technologies</span>
+                  <span className="text-slate-400 font-mono">{category.skills.length} Technologies</span>
                 </div>
               </motion.div>
             );

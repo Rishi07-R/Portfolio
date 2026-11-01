@@ -13,7 +13,7 @@ export default function ResumeModal({ isOpen, onClose }) {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto font-sans">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -38,7 +38,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-white text-base">Curriculum Vitae</h3>
+                <h3 className="font-heading font-semibold text-white text-base">Curriculum Vitae</h3>
                 <p className="text-xs text-slate-400 font-mono">{personalInfo.name} • Developer Profile</p>
               </div>
             </div>
@@ -46,7 +46,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             <div className="flex items-center gap-2">
               <button
                 onClick={handleDownload}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 to-cyan-600 text-white hover:from-violet-500 hover:to-cyan-400 transition-all shadow-md shadow-violet-900/30"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-gradient-to-r from-violet-600 to-cyan-600 text-white hover:from-violet-500 hover:to-cyan-400 transition-all shadow-md shadow-violet-900/30"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Print / Save PDF</span>
@@ -66,7 +66,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             {/* Top Identity */}
             <div className="border-b border-white/10 pb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
-                <h1 className="font-display font-extrabold text-2xl text-white tracking-tight">
+                <h1 className="font-heading font-bold text-2xl text-white tracking-tight">
                   {personalInfo.name}
                 </h1>
                 <p className="text-cyan-400 font-medium text-sm mt-0.5">{personalInfo.title}</p>
@@ -83,7 +83,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               <h4 className="text-xs font-mono uppercase tracking-wider text-violet-400 font-semibold mb-2 flex items-center gap-2">
                 <Briefcase className="w-4 h-4" /> Professional Summary
               </h4>
-              <p className="text-slate-300 leading-relaxed text-xs sm:text-sm bg-white/[0.02] p-4 rounded-xl border border-white/5">
+              <p className="text-slate-300 leading-relaxed text-xs sm:text-sm bg-white/[0.02] p-4 rounded-xl border border-white/5 font-normal">
                 {personalInfo.shortIntro}
               </p>
             </div>
@@ -97,12 +97,12 @@ export default function ResumeModal({ isOpen, onClose }) {
                 {educationData.map((edu) => (
                   <div key={edu.id} className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 hover:border-violet-500/20 transition-colors">
                     <div className="flex flex-col sm:flex-row justify-between sm:items-center mb-1">
-                      <span className="font-bold text-white text-sm">{edu.qualification} — {edu.specialization}</span>
+                      <span className="font-heading font-semibold text-white text-sm">{edu.qualification} — {edu.specialization}</span>
                       <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-300 border border-violet-500/20 w-fit mt-1 sm:mt-0">
                         {edu.status}
                       </span>
                     </div>
-                    <div className="text-xs text-slate-400">{edu.institution} • {edu.location}</div>
+                    <div className="text-xs text-slate-400 font-normal">{edu.institution} • {edu.location}</div>
                   </div>
                 ))}
               </div>
@@ -116,10 +116,10 @@ export default function ResumeModal({ isOpen, onClose }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {skillsData.map((cat) => (
                   <div key={cat.category} className="p-3 rounded-xl bg-white/[0.02] border border-white/5">
-                    <div className="text-xs font-semibold text-slate-300 mb-1.5">{cat.category}</div>
+                    <div className="text-xs font-medium text-slate-300 mb-1.5">{cat.category}</div>
                     <div className="flex flex-wrap gap-1.5">
                       {cat.skills.map((s) => (
-                        <span key={s.name} className="text-[11px] px-2 py-0.5 rounded bg-dark-950 text-slate-300 border border-white/10">
+                        <span key={s.name} className="text-[11px] font-mono px-2 py-0.5 rounded bg-dark-950 text-slate-300 border border-white/10">
                           {s.name}
                         </span>
                       ))}

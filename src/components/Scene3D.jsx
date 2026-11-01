@@ -170,7 +170,7 @@ function FallbackHologram() {
       {/* Inner glowing core */}
       <div className="relative w-40 h-40 rounded-full bg-gradient-to-tr from-violet-600/30 via-cyan-500/20 to-purple-800/40 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-[0_0_40px_rgba(6,182,212,0.4)]">
         <div className="w-24 h-24 rounded-full border border-dashed border-cyan-300 animate-spin" style={{ animationDuration: '12s' }}></div>
-        <div className="absolute font-display font-black text-2xl text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-300">
+        <div className="absolute font-heading font-bold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-300">
           RP
         </div>
       </div>

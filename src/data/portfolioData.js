@@ -68,7 +68,7 @@ export const projectsData = [
       "Donation analytics and history logs"
     ],
     liveUrl: "https://donation-management-system-sandy.vercel.app/",
-    githubUrl: "https://github.com/Rishi07-R/donation-management-system", // Editable placeholder
+    githubUrl: "https://github.com/Rishi07-R/donation-management-system", // Manually assigned GitHub repository URL
     status: "Live & Deployed",
     badgeColor: "emerald",
     accentColor: "#22c55e",
@@ -91,7 +91,7 @@ export const projectsData = [
       "Supabase cloud backend integration (Planned)"
     ],
     liveUrl: null,
-    githubUrl: "https://github.com/Rishi07-R/skillswap", // Editable placeholder
+    githubUrl: "https://github.com/Rishi07-R/skillswap", // Manually assigned GitHub repository URL
     status: "In Development",
     developmentNote: "Created using Google Antigravity",
     badgeColor: "violet",
@@ -114,7 +114,7 @@ export const projectsData = [
       "Realistic ticket confirmation & mock pass preview"
     ],
     liveUrl: null,
-    githubUrl: "https://github.com/Rishi07-R/ipl-ticket-booking", // Editable placeholder
+    githubUrl: "https://github.com/Rishi07-R/ipl-ticket-booking", // Manually assigned GitHub repository URL
     status: "Prototype Project",
     badgeColor: "cyan",
     accentColor: "#06b6d4",

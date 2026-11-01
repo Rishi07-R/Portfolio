@@ -92,7 +92,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 bg-dark-950 overflow-hidden">
+    <section id="contact" className="relative py-24 sm:py-32 bg-dark-950 overflow-hidden font-sans">
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-violet-600/15 to-cyan-500/15 blur-[150px] rounded-full pointer-events-none -z-10" />
 
@@ -116,7 +116,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight uppercase"
+            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight"
           >
             Let's Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-purple-300 to-cyan-300">Together.</span>
           </motion.h2>
@@ -126,7 +126,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-slate-300 text-sm sm:text-base max-w-xl mt-4 font-light leading-relaxed"
+            className="text-slate-300 text-sm sm:text-base max-w-xl mt-4 font-normal leading-relaxed"
           >
             "Have an interesting idea or exciting opportunity? I'd love to connect and explore what we can create."
           </motion.p>
@@ -151,10 +151,10 @@ export default function Contact() {
                   Open for Collaborations
                 </span>
               </div>
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-white mb-2">
+              <h3 className="font-heading font-bold text-xl sm:text-2xl text-white mb-2">
                 Let's discuss tech, projects, or creative engineering.
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light mb-6">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal mb-6">
                 Based in Bengaluru, India. Whether you want to discuss AI/ML projects, web platforms, or explore ideas, feel free to reach out.
               </p>
 
@@ -188,7 +188,7 @@ export default function Contact() {
                 </button>
               </div>
               <div className="text-[10px] font-mono text-slate-500 mt-2 text-right">
-                [Email address editable placeholder]
+                [Email address placeholder]
               </div>
             </div>
 
@@ -206,7 +206,7 @@ export default function Contact() {
                     <Github className="w-5 h-5 text-violet-300" />
                   </div>
                   <div>
-                    <span className="font-semibold text-sm text-white block">GitHub</span>
+                    <span className="font-heading font-semibold text-sm text-white block">GitHub</span>
                     <span className="text-[11px] font-mono text-slate-400">@Rishi07-R</span>
                   </div>
                 </div>
@@ -225,7 +225,7 @@ export default function Contact() {
                     <Linkedin className="w-5 h-5 text-cyan-300" />
                   </div>
                   <div>
-                    <span className="font-semibold text-sm text-white block">LinkedIn</span>
+                    <span className="font-heading font-semibold text-sm text-white block">LinkedIn</span>
                     <span className="text-[11px] font-mono text-slate-400">Rishi Preetham</span>
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export default function Contact() {
               
               <div className="mb-6 pb-4 border-b border-white/10 flex justify-between items-center">
                 <div>
-                  <h3 className="font-display font-bold text-xl text-white">Send a Message</h3>
+                  <h3 className="font-heading font-bold text-xl text-white">Send a Message</h3>
                   <p className="text-xs text-slate-400 font-mono mt-0.5">Integration-ready with Supabase or Email services</p>
                 </div>
                 <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-300 border border-violet-500/20">
@@ -263,20 +263,20 @@ export default function Contact() {
                   <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-lg shadow-emerald-950/40">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h4 className="font-display font-bold text-2xl text-white">Message Formatted!</h4>
-                  <p className="text-sm text-slate-300 max-w-md font-light leading-relaxed">
+                  <h4 className="font-heading font-bold text-2xl text-white">Message Formatted!</h4>
+                  <p className="text-sm text-slate-300 max-w-md font-normal leading-relaxed">
                     Thank you, <strong className="text-cyan-300 font-medium">{formData.name}</strong>. Your message has been prepared for transmission. You can also send directly via email client.
                   </p>
                   <div className="pt-4 flex flex-wrap gap-3 justify-center">
                     <a
                       href={`mailto:${personalInfo.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`From: ${formData.name} (${formData.email})\n\n${formData.message}`)}`}
-                      className="px-5 py-2.5 rounded-xl font-semibold text-xs bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-md shadow-violet-900/40 flex items-center gap-1.5"
+                      className="px-5 py-2.5 rounded-xl font-medium text-xs bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-md shadow-violet-900/40 flex items-center gap-1.5"
                     >
                       <Mail className="w-4 h-4" /> Open in Mail App
                     </a>
                     <button
                       onClick={resetForm}
-                      className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors"
+                      className="px-5 py-2.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors"
                     >
                       Send Another Note
                     </button>
@@ -288,7 +288,7 @@ export default function Contact() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Name */}
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                      <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">
                         Your Name <span className="text-violet-400">*</span>
                       </label>
                       <input
@@ -312,7 +312,7 @@ export default function Contact() {
 
                     {/* Email */}
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                      <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">
                         Email Address <span className="text-violet-400">*</span>
                       </label>
                       <input
@@ -337,7 +337,7 @@ export default function Contact() {
 
                   {/* Subject */}
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                    <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">
                       Subject <span className="text-violet-400">*</span>
                     </label>
                     <input
@@ -361,7 +361,7 @@ export default function Contact() {
 
                   {/* Message */}
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                    <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">
                       Message <span className="text-violet-400">*</span>
                     </label>
                     <textarea
@@ -383,12 +383,12 @@ export default function Contact() {
                     )}
                   </div>
 
-                  {/* Submit Button */}
+                  {/* Submit Button (Inter) */}
                   <div className="pt-2">
                     <button
                       type="submit"
                       disabled={status === 'loading'}
-                      className="w-full py-3.5 px-6 rounded-xl font-semibold text-sm bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-400 text-white shadow-xl shadow-violet-950/50 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-6 rounded-xl font-medium text-sm bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-400 text-white shadow-xl shadow-violet-950/50 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                       {status === 'loading' ? (
                         <>

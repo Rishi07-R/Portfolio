@@ -30,7 +30,7 @@ const MilestoneIcon = ({ name, className = "w-5 h-5" }) => {
 
 export default function Journey() {
   return (
-    <section id="journey" className="relative py-24 sm:py-32 bg-dark-950 overflow-hidden">
+    <section id="journey" className="relative py-24 sm:py-32 bg-dark-950 overflow-hidden font-sans">
       {/* Background ambient gradient lighting */}
       <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-violet-600/10 blur-[140px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none -z-10" />
@@ -55,7 +55,7 @@ export default function Journey() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight uppercase"
+            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight"
           >
             My Journey <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-purple-300 to-cyan-300">So Far.</span>
           </motion.h2>
@@ -65,7 +65,7 @@ export default function Journey() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-slate-400 text-sm sm:text-base max-w-xl mt-4"
+            className="text-slate-400 text-sm sm:text-base max-w-xl mt-4 leading-relaxed font-normal"
           >
             A continuous trajectory of learning, building practical software, and pushing into emerging artificial intelligence.
           </motion.p>
@@ -105,7 +105,7 @@ export default function Journey() {
                           <span className="lg:hidden w-8 h-8 rounded-xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-cyan-400">
                             <MilestoneIcon name={item.icon} className="w-4 h-4" />
                           </span>
-                          <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-500/10 text-violet-300 border border-violet-500/20 font-semibold">
+                          <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-500/10 text-violet-300 border border-violet-500/20 font-medium">
                             {item.type}
                           </span>
                         </div>
@@ -114,7 +114,7 @@ export default function Journey() {
                         </span>
                       </div>
 
-                      <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight group-hover:text-cyan-300 transition-colors">
+                      <h3 className="font-heading font-bold text-lg sm:text-xl text-white tracking-tight group-hover:text-cyan-300 transition-colors">
                         {item.title}
                       </h3>
 
@@ -122,7 +122,7 @@ export default function Journey() {
                         {item.institution}
                       </div>
 
-                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
                         {item.description}
                       </p>
 
