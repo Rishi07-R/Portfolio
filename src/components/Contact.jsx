@@ -12,10 +12,20 @@ import {
   Copy, 
   Check, 
   Compass, 
-  ArrowUpRight 
+  ArrowUpRight,
+  ExternalLink
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { personalInfo } from '../data/portfolioData';
+
+// Authentic stylized Gmail icon
+const GmailIcon = ({ className = "w-4 h-4" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4Z" fill="#EA4335" fillOpacity="0.2"/>
+    <path d="M4 6L12 12L20 6" stroke="#EA4335" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    <rect x="3" y="5" width="18" height="14" rx="2" stroke="#EA4335" strokeWidth="2"/>
+  </svg>
+);
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -54,7 +64,22 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const constructGmailUrl = () => {
+    const to = encodeURIComponent(personalInfo.email);
+    const su = encodeURIComponent(`[Portfolio Inquiry] ${formData.subject}`);
+    const bodyText = `Hi Rishi,\n\n${formData.message}\n\n---\nFrom: ${formData.name}\nEmail: ${formData.email}`;
+    const body = encodeURIComponent(bodyText);
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`;
+  };
+
+  const constructMailtoUrl = () => {
+    const su = encodeURIComponent(`[Portfolio Inquiry] ${formData.subject}`);
+    const bodyText = `Hi Rishi,\n\n${formData.message}\n\n---\nFrom: ${formData.name}\nEmail: ${formData.email}`;
+    const body = encodeURIComponent(bodyText);
+    return `mailto:${personalInfo.email}?subject=${su}&body=${body}`;
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -64,20 +89,24 @@ export default function Contact() {
 
     setStatus('loading');
 
-    // Simulate backend / Supabase / EmailJS dispatch
+    const gmailUrl = constructGmailUrl();
+
+    // Trigger confetti
+    try {
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#ea4335', '#8b5cf6', '#06b6d4', '#ffffff']
+      });
+    } catch (err) {}
+
+    // Open Gmail Compose directly in a new browser tab
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+
     setTimeout(() => {
       setStatus('success');
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#8b5cf6', '#06b6d4', '#ec4899', '#ffffff']
-        });
-      } catch (err) {
-        // Confetti fallback
-      }
-    }, 1200);
+    }, 600);
   };
 
   const handleCopyEmail = () => {
@@ -90,6 +119,9 @@ export default function Contact() {
     setFormData({ name: '', email: '', subject: '', message: '' });
     setStatus('idle');
   };
+
+  const currentGmailUrl = constructGmailUrl();
+  const currentMailtoUrl = constructMailtoUrl();
 
   return (
     <section id="contact" className="relative py-24 sm:py-32 bg-dark-950 overflow-hidden font-sans">
@@ -163,7 +195,7 @@ export default function Contact() {
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
                   <div className="truncate">
-                    <span className="text-[10px] uppercase font-mono text-slate-500 block">Email Channel</span>
+                    <span className="text-[10px] uppercase font-mono text-slate-500 block">Direct Email</span>
                     <span className="text-xs sm:text-sm text-slate-200 font-mono truncate block">
                       {personalInfo.email}
                     </span>
@@ -231,7 +263,7 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Right Column: Contact Form */}
+          {/* Right Column: Contact Form with Gmail Integration */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -244,34 +276,46 @@ export default function Contact() {
               <div className="mb-6 pb-4 border-b border-white/10 flex justify-between items-center">
                 <div>
                   <h3 className="font-heading font-bold text-xl text-white">Send a Message</h3>
-                  <p className="text-xs text-slate-400 font-mono mt-0.5">Integration-ready with Supabase or Email services</p>
+                  <p className="text-xs text-slate-400 font-mono mt-0.5">Directly connected to {personalInfo.email}</p>
                 </div>
-                <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-300 border border-violet-500/20">
-                  Direct Dispatch
+                <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20 flex items-center gap-1.5">
+                  <GmailIcon className="w-3.5 h-3.5 text-rose-400" />
+                  Gmail Integrated
                 </span>
               </div>
 
               {status === 'success' ? (
-                <div className="py-12 flex flex-col items-center text-center space-y-4">
+                <div className="py-10 flex flex-col items-center text-center space-y-4">
                   <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-lg shadow-emerald-950/40">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h4 className="font-heading font-bold text-2xl text-white">Message Formatted!</h4>
+                  <h4 className="font-heading font-bold text-2xl text-white">Gmail Compose Opened!</h4>
                   <p className="text-sm text-slate-300 max-w-md font-normal leading-relaxed">
-                    Thank you, <strong className="text-cyan-300 font-medium">{formData.name}</strong>. Your message has been prepared for transmission. You can also send directly via email client.
+                    A Gmail composition tab has been launched with your message pre-filled for <strong className="text-cyan-300 font-medium">{personalInfo.email}</strong>.
                   </p>
-                  <div className="pt-4 flex flex-wrap gap-3 justify-center">
+                  <p className="text-xs text-slate-400 font-mono">
+                    If your browser prevented the popup from opening automatically, use the buttons below:
+                  </p>
+                  <div className="pt-2 flex flex-wrap gap-3 justify-center">
                     <a
-                      href={`mailto:${personalInfo.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`From: ${formData.name} (${formData.email})\n\n${formData.message}`)}`}
-                      className="px-5 py-2.5 rounded-xl font-medium text-xs bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-md shadow-violet-900/40 flex items-center gap-1.5"
+                      href={currentGmailUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-2.5 rounded-xl font-medium text-xs bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-md shadow-rose-950/40 flex items-center gap-2"
                     >
-                      <Mail className="w-4 h-4" /> Open in Mail App
+                      <GmailIcon className="w-4 h-4" /> Open in Gmail
+                    </a>
+                    <a
+                      href={currentMailtoUrl}
+                      className="px-5 py-2.5 rounded-xl font-medium text-xs bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 flex items-center gap-1.5 transition-colors"
+                    >
+                      <Mail className="w-4 h-4 text-cyan-400" /> Default Mail Client
                     </a>
                     <button
                       onClick={resetForm}
-                      className="px-5 py-2.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors"
+                      className="px-4 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition-colors"
                     >
-                      Send Another Note
+                      Write Another Note
                     </button>
                   </div>
                 </div>
@@ -306,7 +350,7 @@ export default function Contact() {
                     {/* Email */}
                     <div>
                       <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">
-                        Email Address <span className="text-violet-400">*</span>
+                        Your Email Address <span className="text-violet-400">*</span>
                       </label>
                       <input
                         type="email"
@@ -376,25 +420,29 @@ export default function Contact() {
                     )}
                   </div>
 
-                  {/* Submit Button (Inter) */}
+                  {/* Submit Button with Gmail Integration */}
                   <div className="pt-2">
                     <button
                       type="submit"
                       disabled={status === 'loading'}
-                      className="w-full py-3.5 px-6 rounded-xl font-medium text-sm bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-400 text-white shadow-xl shadow-violet-950/50 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-6 rounded-xl font-medium text-sm bg-gradient-to-r from-red-600 via-rose-600 to-violet-600 hover:from-red-500 hover:to-violet-500 text-white shadow-xl shadow-rose-950/40 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2 group"
                     >
                       {status === 'loading' ? (
                         <>
-                          <Loader2 className="w-4 h-4 animate-spin text-cyan-200" />
-                          <span>Dispatching Message...</span>
+                          <Loader2 className="w-4 h-4 animate-spin text-white" />
+                          <span>Launching Gmail...</span>
                         </>
                       ) : (
                         <>
-                          <Send className="w-4 h-4 text-cyan-200" />
-                          <span>Send Message</span>
+                          <GmailIcon className="w-4 h-4 text-white" />
+                          <span>Send Message via Gmail</span>
+                          <ArrowUpRight className="w-4 h-4 text-white/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                         </>
                       )}
                     </button>
+                    <p className="text-[11px] text-slate-400 font-mono text-center mt-2">
+                      Pre-fills directly to {personalInfo.email}
+                    </p>
                   </div>
                 </form>
               )}
