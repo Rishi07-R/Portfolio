@@ -1,6 +1,7 @@
 export const personalInfo = {
   name: "Rishi Preetham",
   monogram: "RP",
+  profileImage: "/images/rishi-profile.png",
   title: "Software Developer | AI & ML Enthusiast | Problem Solver",
   shortIntro: "I'm a Computer Science and Engineering student passionate about software development, web technologies, and building meaningful digital experiences. I enjoy exploring new technologies, solving problems, and transforming ideas into functional applications.",
   heroSubtext: "Building digital experiences, exploring emerging technologies, and turning ideas into reality.",

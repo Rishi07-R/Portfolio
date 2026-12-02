@@ -1,21 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
-  User, 
   GraduationCap, 
   Code2, 
   Cpu, 
   Compass, 
   Sparkles, 
   Terminal, 
-  Layers, 
-  Flame,
-  CheckCircle2,
-  Camera
+  CheckCircle2
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function About() {
+  const [imgError, setImgError] = useState(false);
   return (
     <section id="about" className="relative py-24 sm:py-32 bg-[#0B1020] overflow-hidden font-sans">
       {/* Background ambient lighting */}
@@ -60,7 +57,7 @@ export default function About() {
         {/* Main Grid: Profile Visuals + Narrative */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
-          {/* Profile Card / Placeholder */}
+          {/* Profile Card */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -71,29 +68,36 @@ export default function About() {
             <div className="relative w-full max-w-md rounded-3xl p-1 bg-gradient-to-b from-[#A78BFA]/20 via-white/5 to-[#7DD3FC]/20 shadow-2xl shadow-black/40">
               <div className="relative w-full rounded-[22px] bg-[#151C2E] backdrop-blur-xl p-6 sm:p-8 flex flex-col items-center overflow-hidden border border-white/10">
                 
-                {/* Futuristic Photo Placeholder Area */}
-                <div className="relative w-52 h-52 sm:w-60 sm:h-60 rounded-2xl p-1 bg-gradient-to-tr from-[#A78BFA]/20 via-white/5 to-[#7DD3FC]/20 group">
-                  <div className="w-full h-full rounded-[14px] bg-[#0B1020] border border-white/10 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                {/* Profile Portrait Frame */}
+                <div className="relative w-52 h-52 sm:w-60 sm:h-60 rounded-2xl p-1 bg-gradient-to-tr from-[#A78BFA]/25 via-white/5 to-[#7DD3FC]/25 group">
+                  <div className="w-full h-full rounded-[14px] bg-[#0B1020] border border-white/10 flex items-center justify-center p-4 relative overflow-hidden">
+                    {/* Subtle ambient glow behind portrait */}
+                    <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-[#A78BFA]/15 via-transparent to-[#7DD3FC]/15 blur-xl pointer-events-none" />
+
                     {/* Corner Reticles */}
-                    <span className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-[#A78BFA]"></span>
-                    <span className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-[#7DD3FC]"></span>
-                    <span className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-[#7DD3FC]"></span>
-                    <span className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-[#A78BFA]"></span>
+                    <span className="absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-[#A78BFA]/80 z-10"></span>
+                    <span className="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-[#7DD3FC]/80 z-10"></span>
+                    <span className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-[#7DD3FC]/80 z-10"></span>
+                    <span className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-[#A78BFA]/80 z-10"></span>
 
-                    {/* Monogram Silhouette (Space Grotesk) */}
-                    <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-[#A78BFA]/15 to-[#7DD3FC]/15 border border-white/10 flex items-center justify-center shadow-inner mb-3">
-                      <span className="font-heading font-bold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-[#A78BFA] to-[#7DD3FC]">
-                        RP
-                      </span>
-                    </div>
-
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1B2438] border border-white/10 text-[10px] font-mono text-[#A78BFA] mb-1">
-                      <Camera className="w-3 h-3 text-[#7DD3FC]" />
-                      <span>Profile Photograph</span>
-                    </div>
-                    <span className="text-[11px] text-[#94A3B8] font-mono">
-                      Reserved Placeholder Area
-                    </span>
+                    {!imgError && personalInfo.profileImage ? (
+                      <div className="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-[#A78BFA]/60 via-white/15 to-[#7DD3FC]/60 shadow-2xl shadow-black/60 transition-transform duration-500 group-hover:scale-[1.03]">
+                        <div className="w-full h-full rounded-full overflow-hidden bg-[#151C2E] ring-1 ring-white/10">
+                          <img
+                            src={personalInfo.profileImage}
+                            alt={`${personalInfo.name} profile photograph`}
+                            onError={() => setImgError(true)}
+                            className="w-full h-full object-cover object-center"
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-[#A78BFA]/15 to-[#7DD3FC]/15 border border-white/10 flex items-center justify-center shadow-inner">
+                        <span className="font-heading font-bold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-[#A78BFA] to-[#7DD3FC]">
+                          {personalInfo.monogram}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
 

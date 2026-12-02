@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   Mail, 
-  Send, 
   Github, 
   Linkedin, 
   Sparkles, 
@@ -11,9 +10,7 @@ import {
   Loader2, 
   Copy, 
   Check, 
-  Compass, 
-  ArrowUpRight,
-  ExternalLink
+  ArrowUpRight
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { personalInfo } from '../data/portfolioData';

@@ -9,7 +9,6 @@ import {
   Layout, 
   Database, 
   Trophy, 
-  ArrowRight,
   Flame
 } from 'lucide-react';
 import { journeyMilestones } from '../data/portfolioData';

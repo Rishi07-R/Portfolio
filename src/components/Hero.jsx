@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles, FolderGit2, Send, FileDown, Code, Compass } from 'lucide-react';
+import { Sparkles, FolderGit2, Send, FileDown, Compass } from 'lucide-react';
 import Scene3D from './Scene3D';
 import ResumeModal from './ResumeModal';
 import { personalInfo } from '../data/portfolioData';
@@ -102,7 +102,7 @@ export default function Hero() {
             >
               <div className="flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 text-[#7DD3FC]" />
-                <span>Bengaluru, Karnataka, India</span>
+                <span>{personalInfo.location}</span>
               </div>
               <span>•</span>
               <span className="text-[#A78BFA]">REVA University</span>
@@ -161,7 +161,7 @@ export default function Hero() {
 
               {/* Interactive badge overlay */}
               <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#151C2E]/80 backdrop-blur-md border border-white/10 text-[11px] font-mono text-[#94A3B8] flex items-center gap-2 pointer-events-none shadow-md">
-                <Sparkles className="w-3 h-3 text-[#7DD3FC] animate-spin-slow" />
+                <Sparkles className="w-3 h-3 text-[#7DD3FC] animate-spin-very-slow" />
                 <span>Interactive 3D Core • Drag to Rotate</span>
               </div>
             </div>

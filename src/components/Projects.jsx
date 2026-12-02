@@ -1,16 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Sparkles, 
-  ExternalLink, 
   Github, 
   CheckCircle2, 
-  Layers, 
-  Info,
-  Clock,
   ArrowUpRight
 } from 'lucide-react';
-import { projectsData, otherRepositories } from '../data/portfolioData';
+import { projectsData, otherRepositories, personalInfo } from '../data/portfolioData';
 import ProjectMockup from './ProjectMockup';
 
 export default function Projects() {
@@ -185,7 +181,7 @@ export default function Projects() {
                       isReversed ? 'lg:col-start-1' : ''
                     }`}>
                       <div className="relative rounded-2xl p-1 bg-gradient-to-tr from-white/10 via-transparent to-white/5">
-                        <ProjectMockup id={project.id} title={project.title} />
+                        <ProjectMockup id={project.id} liveUrl={project.liveUrl} />
                       </div>
                     </div>
 
@@ -272,7 +268,7 @@ export default function Projects() {
           {/* GitHub Profile Banner */}
           <div className="mt-10 text-center">
             <a
-              href="https://github.com/Rishi07-R"
+              href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-medium text-[#94A3B8] hover:text-[#F1F5F9] bg-[#151C2E] border border-white/10 hover:border-[#7DD3FC]/40 transition-all shadow-md group"

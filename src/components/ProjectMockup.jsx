@@ -1,21 +1,15 @@
 import React from 'react';
 import { 
   HeartHandshake, 
-  Users, 
-  DollarSign, 
   ArrowUpRight, 
-  Calendar, 
   Sparkles, 
   Ticket, 
   Trophy, 
-  Database, 
   ShieldCheck, 
-  BookOpen, 
-  Search,
-  ExternalLink
+  BookOpen
 } from 'lucide-react';
 
-export default function ProjectMockup({ id, title }) {
+export default function ProjectMockup({ id, liveUrl }) {
   if (id === '01') {
     // Donation Management System Mockup
     return (
@@ -83,9 +77,20 @@ export default function ProjectMockup({ id, title }) {
         {/* Footer Bar */}
         <div className="mt-3 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-[#94A3B8]">
           <span>Auth & Admin Management Module</span>
-          <span className="text-[#7DD3FC] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-            View Live App <ArrowUpRight className="w-3 h-3" />
-          </span>
+          {liveUrl ? (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#7DD3FC] hover:text-[#BAE6FD] flex items-center gap-1 group-hover:translate-x-1 transition-all"
+            >
+              View Live App <ArrowUpRight className="w-3 h-3" />
+            </a>
+          ) : (
+            <span className="text-[#7DD3FC] flex items-center gap-1">
+              Live App
+            </span>
+          )}
         </div>
       </div>
     );

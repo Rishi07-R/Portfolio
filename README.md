@@ -2,13 +2,13 @@
 
 > Premium, futuristic personal developer portfolio built for **Rishi Preetham**, Computer Science and Engineering student specializing in **Artificial Intelligence and Machine Learning** at **REVA University**.
 
-Designed with an Awwwards-inspired aesthetic featuring dark charcoal backgrounds, electric violet and cyan accents, interactive 3D centerpiece with Three.js / React Three Fiber, fluid Framer Motion animations, and a tailored asymmetric project showcase.
+Designed with a Midnight Luxury aesthetic featuring deep midnight navy backgrounds (`#0B1020`), muted lavender and soft blue accents (`#A78BFA` & `#7DD3FC`), interactive 3D centerpiece with Three.js / React Three Fiber, fluid Framer Motion animations, and a tailored asymmetric project showcase.
 
 ---
 
 ## 🌟 Key Highlights
 
-- **Aesthetic Direction**: Premium dark futuristic visual identity with glassmorphism, soft ambient gradient lighting, grain textures, and editorial typography (`Syne` + `Plus Jakarta Sans` + `JetBrains Mono`).
+- **Aesthetic Direction**: Midnight Luxury visual identity with glassmorphism, soft ambient gradient lighting, grain textures, and editorial typography (`Space Grotesk` + `Inter` + `JetBrains Mono`).
 - **Interactive 3D Centerpiece**: Real-time cursor-reactive 3D geometric core, floating orbital rings, and dynamic particle field powered by Three.js & React Three Fiber (with graceful non-WebGL fallback).
 - **Smooth Animations**: Motion-designed entrances, active scroll navigation indicator, particle celebrations, and customizable desktop cursor tracker.
 - **Accurate Branding & Academic Integrity**: Purely verified factual records with zero fabricated stats, degrees, or CGPAs.
@@ -43,15 +43,14 @@ Designed with an Awwwards-inspired aesthetic featuring dark charcoal backgrounds
 ```
 rishi-portfolio/
 ├── public/
-│   ├── favicon.svg             # Custom branded RP SVG monogram favicon
-│   └── og-preview.png          # OpenGraph social share card
+│   ├── images/                 # Profile photography assets
+│   └── favicon.svg             # Custom branded RP SVG monogram favicon
 ├── src/
-│   ├── assets/                 # Static graphical assets
 │   ├── components/
 │   │   ├── Navbar.jsx          # Floating glassmorphism navbar with active indicator & mobile drawer
 │   │   ├── Hero.jsx            # Cinematic hero with 3D centerpiece and CTA triggers
 │   │   ├── Scene3D.jsx         # 3D R3F Canvas core with orbital rings & particles + fallback
-│   │   ├── About.jsx           # Editorial bio, profile placeholder, & technical pillars
+│   │   ├── About.jsx           # Editorial bio, profile portrait, & technical pillars
 │   │   ├── Skills.jsx          # Categorized tech stack with branded SVGs & hover glows
 │   │   ├── Projects.jsx        # Asymmetric project showcase with alternating layout
 │   │   ├── ProjectMockup.jsx   # Custom interactive UI mockups for each project
@@ -113,7 +112,7 @@ The project is structured with a single configuration file at `src/data/portfoli
 1. **Email Address**: Update `email` with your actual address in `src/data/portfolioData.js`.
 2. **LinkedIn URL**: Update `linkedin` with your official profile link.
 3. **GitHub Repositories**: Update `githubUrl` under each project in `projectsData`.
-4. **Profile Photo**: Replace the placeholder in `src/components/About.jsx` with an image file inside `public/` when ready.
+4. **Profile Photo**: Replace `/images/rishi-profile.png` in `public/images/` or update `profileImage` in `src/data/portfolioData.js`.
 
 ---
 

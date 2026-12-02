@@ -2,14 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   GraduationCap, 
-  Sparkles, 
   MapPin, 
-  Calendar, 
-  BookOpen, 
-  CheckCircle2, 
-  Cpu, 
-  ArrowRight,
-  ShieldAlert
+  CheckCircle2
 } from 'lucide-react';
 import { educationData } from '../data/portfolioData';
 

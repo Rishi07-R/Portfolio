@@ -1,20 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { 
-  Sparkles, 
   Terminal, 
   Layers, 
   Database, 
   Wrench, 
   Code2, 
-  FileCode2, 
-  Binary, 
-  Layout, 
-  Palette, 
   Zap, 
-  GitBranch, 
-  Github, 
-  Server
+  Github
 } from 'lucide-react';
 import { skillsData } from '../data/portfolioData';
 
@@ -101,8 +94,6 @@ const TechIcon = ({ name, className = "w-6 h-6" }) => {
 };
 
 export default function Skills() {
-  const [hoveredSkill, setHoveredSkill] = useState(null);
-
   return (
     <section id="skills" className="relative py-24 sm:py-32 bg-[#0E1426] overflow-hidden font-sans">
       {/* Background ambient gradient lighting */}
@@ -193,8 +184,6 @@ export default function Skills() {
                   {category.skills.map((skill) => (
                     <motion.div
                       key={skill.name}
-                      onMouseEnter={() => setHoveredSkill(skill.name)}
-                      onMouseLeave={() => setHoveredSkill(null)}
                       whileHover={{ scale: 1.02 }}
                       className="p-3.5 rounded-2xl bg-[#1B2438] border border-white/[0.06] hover:border-white/15 transition-all duration-200 flex items-center gap-3.5 group/item cursor-default"
                     >
