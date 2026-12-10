@@ -10,6 +10,8 @@ import {
   Github
 } from 'lucide-react';
 import { skillsData } from '../data/portfolioData';
+import Card3D from './Card3D';
+import TechGlobe3D from './TechGlobe3D';
 
 // Custom Tech SVGs for authentic representation
 const TechIcon = ({ name, className = "w-6 h-6" }) => {
@@ -95,7 +97,7 @@ const TechIcon = ({ name, className = "w-6 h-6" }) => {
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative py-24 sm:py-32 bg-[#0E1426] overflow-hidden font-sans">
+    <section id="skills" className="relative py-24 sm:py-32 bg-[#0E1426]/35 overflow-hidden font-sans">
       {/* Background ambient gradient lighting */}
       <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#A78BFA]/8 blur-[140px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 left-10 w-[450px] h-[450px] bg-[#7DD3FC]/8 blur-[130px] rounded-full pointer-events-none -z-10" />
@@ -135,6 +137,9 @@ export default function Skills() {
           </motion.p>
         </div>
 
+        {/* Interactive 3D Skill Sphere */}
+        <TechGlobe3D />
+
         {/* 4 Skill Categories Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {skillsData.map((category, catIndex) => {
@@ -147,8 +152,9 @@ export default function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.6, delay: catIndex * 0.12 }}
-                className="group relative rounded-3xl p-6 sm:p-8 bg-[#151C2E] border border-white/10 hover:border-white/20 shadow-xl shadow-black/20 transition-all duration-300"
               >
+                <Card3D intensity={6} className="h-full rounded-3xl">
+                  <div className="h-full group relative rounded-3xl p-6 sm:p-8 bg-[#151C2E]/85 backdrop-blur-xl border border-white/10 hover:border-white/20 shadow-xl shadow-black/30 transition-all duration-300">
                 {/* Category Header */}
                 <div className="flex items-start justify-between mb-6 pb-4 border-b border-white/5">
                   <div>
@@ -208,6 +214,8 @@ export default function Skills() {
                   <span>Standard Toolchain</span>
                   <span className="text-[#94A3B8] font-mono">{category.skills.length} Technologies</span>
                 </div>
+                  </div>
+                </Card3D>
               </motion.div>
             );
           })}

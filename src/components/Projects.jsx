@@ -8,10 +8,11 @@ import {
 } from 'lucide-react';
 import { projectsData, otherRepositories, personalInfo } from '../data/portfolioData';
 import ProjectMockup from './ProjectMockup';
+import Card3D from './Card3D';
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative py-24 sm:py-32 bg-[#0B1020] overflow-hidden font-sans">
+    <section id="projects" className="relative py-24 sm:py-32 bg-[#0B1020]/35 overflow-hidden font-sans">
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 left-0 w-[550px] h-[550px] bg-[#A78BFA]/8 blur-[150px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] bg-[#7DD3FC]/8 blur-[140px] rounded-full pointer-events-none -z-10" />
@@ -66,8 +67,9 @@ export default function Projects() {
                 transition={{ duration: 0.7, delay: index * 0.15 }}
                 className="relative group"
               >
-                {/* Background Glass Card Wrapper */}
-                <div className="relative rounded-3xl p-6 sm:p-8 lg:p-10 bg-[#151C2E] backdrop-blur-2xl border border-white/10 hover:border-white/20 transition-all duration-500 shadow-2xl shadow-black/40">
+                <Card3D intensity={4} scale={1.008} className="rounded-3xl">
+                  {/* Background Glass Card Wrapper */}
+                  <div className="relative rounded-3xl p-6 sm:p-8 lg:p-10 bg-[#151C2E]/85 backdrop-blur-2xl border border-white/10 hover:border-white/20 transition-all duration-500 shadow-2xl shadow-black/45">
                   
                   <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
                     isReversed ? 'lg:grid-flow-dense' : ''
@@ -177,17 +179,21 @@ export default function Projects() {
                     </div>
 
                     {/* Preview / Mockup Column */}
-                    <div className={`lg:col-span-6 relative ${
-                      isReversed ? 'lg:col-start-1' : ''
-                    }`}>
-                      <div className="relative rounded-2xl p-1 bg-gradient-to-tr from-white/10 via-transparent to-white/5">
+                    <div
+                      style={{ transform: 'translateZ(20px)' }}
+                      className={`lg:col-span-6 relative ${
+                        isReversed ? 'lg:col-start-1' : ''
+                      }`}
+                    >
+                      <div className="relative rounded-2xl p-1 bg-gradient-to-tr from-white/10 via-transparent to-white/5 shadow-xl shadow-black/40 transition-transform duration-500 group-hover:scale-[1.015]">
                         <ProjectMockup id={project.id} liveUrl={project.liveUrl} />
                       </div>
                     </div>
 
                   </div>
 
-                </div>
+                  </div>
+                </Card3D>
               </motion.article>
             );
           })}
@@ -212,8 +218,9 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="rounded-2xl p-6 bg-[#151C2E] backdrop-blur-xl border border-white/10 hover:border-white/20 transition-all duration-300 flex flex-col justify-between group shadow-lg shadow-black/20"
               >
+                <Card3D intensity={7} className="h-full rounded-2xl">
+                  <div className="h-full rounded-2xl p-6 bg-[#151C2E]/85 backdrop-blur-xl border border-white/10 hover:border-white/20 transition-all duration-300 flex flex-col justify-between group shadow-lg shadow-black/25">
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div className="w-9 h-9 rounded-xl bg-[#1B2438] border border-white/10 flex items-center justify-center text-[#7DD3FC] group-hover:scale-105 transition-transform">
@@ -260,7 +267,9 @@ export default function Projects() {
                     <Github className="w-3.5 h-3.5 text-[#A78BFA]" />
                     <span>View Repository</span>
                   </a>
-                </div>
+                  </div>
+                  </div>
+                </Card3D>
               </motion.div>
             ))}
           </div>

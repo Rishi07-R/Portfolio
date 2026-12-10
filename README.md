@@ -9,7 +9,7 @@ Designed with a Midnight Luxury aesthetic featuring deep midnight navy backgroun
 ## 🌟 Key Highlights
 
 - **Aesthetic Direction**: Midnight Luxury visual identity with glassmorphism, soft ambient gradient lighting, grain textures, and editorial typography (`Space Grotesk` + `Inter` + `JetBrains Mono`).
-- **Interactive 3D Centerpiece**: Real-time cursor-reactive 3D geometric core, floating orbital rings, and dynamic particle field powered by Three.js & React Three Fiber (with graceful non-WebGL fallback).
+- **Interactive 3D Universe**: Persistent full-viewport WebGL space powered by Three.js & React Three Fiber featuring scroll-choreographed camera flight across 6 spatial landmarks, drag-to-spin Quantum Core, interactive 3D Free-Roam Explorer mode, and 3D perspective tilt cards (`Card3D` + `TechGlobe3D`).
 - **Smooth Animations**: Motion-designed entrances, active scroll navigation indicator, particle celebrations, and customizable desktop cursor tracker.
 - **Accurate Branding & Academic Integrity**: Purely verified factual records with zero fabricated stats, degrees, or CGPAs.
   - **B.Tech**: Artificial Intelligence and Machine Learning at **REVA University** (Currently Pursuing).
@@ -48,9 +48,11 @@ rishi-portfolio/
 │   └── favicon.svg             # Custom branded RP SVG monogram favicon
 ├── src/
 │   ├── components/
-│   │   ├── Navbar.jsx          # Floating glassmorphism navbar with active indicator & mobile drawer
-│   │   ├── Hero.jsx            # Cinematic hero with 3D centerpiece and CTA triggers
-│   │   ├── Scene3D.jsx         # 3D R3F Canvas core with orbital rings & particles + fallback
+│   │   ├── Navbar.jsx          # Floating glassmorphism navbar with scroll progress & 3D trigger
+│   │   ├── Hero.jsx            # Cinematic hero with interactive 3D core stage and CTA triggers
+│   │   ├── WorldCanvas3D.jsx   # Full-viewport scroll-choreographed 3D WebGL space + Explore mode
+│   │   ├── Card3D.jsx          # Interactive 3D perspective tilt & specular glare card wrapper
+│   │   ├── TechGlobe3D.jsx     # Interactive draggable 3D spherical skill cloud
 │   │   ├── About.jsx           # Editorial bio, profile portrait, & technical pillars
 │   │   ├── Skills.jsx          # Categorized tech stack with branded SVGs & hover glows
 │   │   ├── Projects.jsx        # Asymmetric project showcase with alternating layout

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { personalInfo } from '../data/portfolioData';
+import Card3D from './Card3D';
 
 // Authentic stylized Gmail icon
 const GmailIcon = ({ className = "w-4 h-4" }) => (
@@ -121,7 +122,7 @@ export default function Contact() {
   const currentMailtoUrl = constructMailtoUrl();
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 bg-[#0E1426] overflow-hidden font-sans">
+    <section id="contact" className="relative py-24 sm:py-32 bg-[#0E1426]/35 overflow-hidden font-sans">
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-[#A78BFA]/10 to-[#7DD3FC]/10 blur-[150px] rounded-full pointer-events-none -z-10" />
 
@@ -173,7 +174,8 @@ export default function Contact() {
             className="lg:col-span-5 space-y-6"
           >
             {/* Status Card */}
-            <div className="rounded-3xl p-6 sm:p-8 bg-[#151C2E] backdrop-blur-xl border border-white/10 relative overflow-hidden shadow-xl shadow-black/20">
+            <Card3D intensity={6} className="rounded-3xl">
+              <div className="rounded-3xl p-6 sm:p-8 bg-[#151C2E]/85 backdrop-blur-xl border border-white/10 relative overflow-hidden shadow-xl shadow-black/25">
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
@@ -216,7 +218,8 @@ export default function Contact() {
                   )}
                 </button>
               </div>
-            </div>
+              </div>
+            </Card3D>
 
             {/* Social Links Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -268,7 +271,7 @@ export default function Contact() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-7"
           >
-            <div className="relative rounded-3xl p-6 sm:p-8 lg:p-10 bg-[#151C2E] backdrop-blur-2xl border border-white/10 shadow-2xl shadow-black/30">
+            <div className="relative rounded-3xl p-6 sm:p-8 lg:p-10 bg-[#151C2E]/85 backdrop-blur-2xl border border-white/10 shadow-2xl shadow-black/35">
               
               <div className="mb-6 pb-4 border-b border-white/10 flex justify-between items-center">
                 <div>

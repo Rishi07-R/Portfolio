@@ -10,11 +10,12 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import Card3D from './Card3D';
 
 export default function About() {
   const [imgError, setImgError] = useState(false);
   return (
-    <section id="about" className="relative py-24 sm:py-32 bg-[#0B1020] overflow-hidden font-sans">
+    <section id="about" className="relative py-24 sm:py-32 bg-[#0B1020]/35 overflow-hidden font-sans">
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-[#A78BFA]/8 blur-[130px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#7DD3FC]/8 blur-[120px] rounded-full pointer-events-none -z-10" />
@@ -65,78 +66,83 @@ export default function About() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-5 flex flex-col items-center"
           >
-            <div className="relative w-full max-w-md rounded-3xl p-1 bg-gradient-to-b from-[#A78BFA]/20 via-white/5 to-[#7DD3FC]/20 shadow-2xl shadow-black/40">
-              <div className="relative w-full rounded-[22px] bg-[#151C2E] backdrop-blur-xl p-6 sm:p-8 flex flex-col items-center overflow-hidden border border-white/10">
-                
-                {/* Profile Portrait Frame */}
-                <div className="relative w-52 h-52 sm:w-60 sm:h-60 rounded-2xl p-1 bg-gradient-to-tr from-[#A78BFA]/25 via-white/5 to-[#7DD3FC]/25 group">
-                  <div className="w-full h-full rounded-[14px] bg-[#0B1020] border border-white/10 flex items-center justify-center p-4 relative overflow-hidden">
-                    {/* Subtle ambient glow behind portrait */}
-                    <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-[#A78BFA]/15 via-transparent to-[#7DD3FC]/15 blur-xl pointer-events-none" />
+            <Card3D intensity={8} className="w-full max-w-md rounded-3xl">
+              <div className="relative w-full rounded-3xl p-1 bg-gradient-to-b from-[#A78BFA]/25 via-white/5 to-[#7DD3FC]/25 shadow-2xl shadow-black/50">
+                <div className="relative w-full rounded-[22px] bg-[#151C2E]/88 backdrop-blur-xl p-6 sm:p-8 flex flex-col items-center overflow-hidden border border-white/10">
+                  
+                  {/* Profile Portrait Frame */}
+                  <div
+                    style={{ transform: 'translateZ(24px)' }}
+                    className="relative w-52 h-52 sm:w-60 sm:h-60 rounded-2xl p-1 bg-gradient-to-tr from-[#A78BFA]/25 via-white/5 to-[#7DD3FC]/25 group"
+                  >
+                    <div className="w-full h-full rounded-[14px] bg-[#0B1020]/90 border border-white/10 flex items-center justify-center p-4 relative overflow-hidden">
+                      {/* Subtle ambient glow behind portrait */}
+                      <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-[#A78BFA]/15 via-transparent to-[#7DD3FC]/15 blur-xl pointer-events-none" />
 
-                    {/* Corner Reticles */}
-                    <span className="absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-[#A78BFA]/80 z-10"></span>
-                    <span className="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-[#7DD3FC]/80 z-10"></span>
-                    <span className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-[#7DD3FC]/80 z-10"></span>
-                    <span className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-[#A78BFA]/80 z-10"></span>
+                      {/* Corner Reticles */}
+                      <span className="absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-[#A78BFA]/80 z-10"></span>
+                      <span className="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-[#7DD3FC]/80 z-10"></span>
+                      <span className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-[#7DD3FC]/80 z-10"></span>
+                      <span className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-[#A78BFA]/80 z-10"></span>
 
-                    {!imgError && personalInfo.profileImage ? (
-                      <div className="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-[#A78BFA]/60 via-white/15 to-[#7DD3FC]/60 shadow-2xl shadow-black/60 transition-transform duration-500 group-hover:scale-[1.03]">
-                        <div className="w-full h-full rounded-full overflow-hidden bg-[#151C2E] ring-1 ring-white/10">
-                          <img
-                            src={personalInfo.profileImage}
-                            alt={`${personalInfo.name} profile photograph`}
-                            onError={() => setImgError(true)}
-                            className="w-full h-full object-cover object-center"
-                          />
+                      {!imgError && personalInfo.profileImage ? (
+                        <div className="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-[#A78BFA]/60 via-white/15 to-[#7DD3FC]/60 shadow-2xl shadow-black/60 transition-transform duration-500 group-hover:scale-[1.04]">
+                          <div className="w-full h-full rounded-full overflow-hidden bg-[#151C2E] ring-1 ring-white/10">
+                            <img
+                              src={personalInfo.profileImage}
+                              alt={`${personalInfo.name} profile photograph`}
+                              onError={() => setImgError(true)}
+                              className="w-full h-full object-cover object-center"
+                            />
+                          </div>
                         </div>
-                      </div>
-                    ) : (
-                      <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-[#A78BFA]/15 to-[#7DD3FC]/15 border border-white/10 flex items-center justify-center shadow-inner">
-                        <span className="font-heading font-bold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-[#A78BFA] to-[#7DD3FC]">
-                          {personalInfo.monogram}
-                        </span>
-                      </div>
-                    )}
+                      ) : (
+                        <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-[#A78BFA]/15 to-[#7DD3FC]/15 border border-white/10 flex items-center justify-center shadow-inner">
+                          <span className="font-heading font-bold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-[#A78BFA] to-[#7DD3FC]">
+                            {personalInfo.monogram}
+                          </span>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                {/* Identity beneath photo */}
-                <div className="text-center mt-6">
-                  <h3 className="font-heading font-bold text-xl text-[#F1F5F9]">
-                    {personalInfo.name}
-                  </h3>
-                  <p className="text-xs font-mono text-[#7DD3FC] mt-1">
-                    {personalInfo.title}
-                  </p>
-                  <p className="text-xs text-[#94A3B8] mt-2 flex items-center justify-center gap-1">
-                    <Compass className="w-3.5 h-3.5 text-[#A78BFA]" />
-                    <span>{personalInfo.location}</span>
-                  </p>
-                </div>
+                  {/* Identity beneath photo */}
+                  <div className="text-center mt-6">
+                    <h3 className="font-heading font-bold text-xl text-[#F1F5F9]">
+                      {personalInfo.name}
+                    </h3>
+                    <p className="text-xs font-mono text-[#7DD3FC] mt-1">
+                      {personalInfo.title}
+                    </p>
+                    <p className="text-xs text-[#94A3B8] mt-2 flex items-center justify-center gap-1">
+                      <Compass className="w-3.5 h-3.5 text-[#A78BFA]" />
+                      <span>{personalInfo.location}</span>
+                    </p>
+                  </div>
 
-                {/* Quick Info Grid (JetBrains Mono labels) */}
-                <div className="w-full mt-6 grid grid-cols-2 gap-2 pt-6 border-t border-white/10 text-left">
-                  <div className="bg-[#1B2438] p-3 rounded-xl border border-white/[0.06]">
-                    <span className="text-[10px] uppercase font-mono text-[#94A3B8] block">Degree</span>
-                    <span className="text-xs font-semibold text-[#F1F5F9]">B.Tech (AI & ML)</span>
+                  {/* Quick Info Grid (JetBrains Mono labels) */}
+                  <div className="w-full mt-6 grid grid-cols-2 gap-2 pt-6 border-t border-white/10 text-left">
+                    <div className="bg-[#1B2438]/90 p-3 rounded-xl border border-white/[0.06]">
+                      <span className="text-[10px] uppercase font-mono text-[#94A3B8] block">Degree</span>
+                      <span className="text-xs font-semibold text-[#F1F5F9]">B.Tech (AI & ML)</span>
+                    </div>
+                    <div className="bg-[#1B2438]/90 p-3 rounded-xl border border-white/[0.06]">
+                      <span className="text-[10px] uppercase font-mono text-[#94A3B8] block">Institution</span>
+                      <span className="text-xs font-semibold text-[#F1F5F9]">REVA University</span>
+                    </div>
+                    <div className="bg-[#1B2438]/90 p-3 rounded-xl border border-white/[0.06]">
+                      <span className="text-[10px] uppercase font-mono text-[#94A3B8] block">Foundation</span>
+                      <span className="text-xs font-semibold text-[#F1F5F9]">NMIT (Diploma CSE)</span>
+                    </div>
+                    <div className="bg-[#1B2438]/90 p-3 rounded-xl border border-white/[0.06]">
+                      <span className="text-[10px] uppercase font-mono text-[#94A3B8] block">Specialization</span>
+                      <span className="text-xs font-semibold text-[#7DD3FC]">Software & Web</span>
+                    </div>
                   </div>
-                  <div className="bg-[#1B2438] p-3 rounded-xl border border-white/[0.06]">
-                    <span className="text-[10px] uppercase font-mono text-[#94A3B8] block">Institution</span>
-                    <span className="text-xs font-semibold text-[#F1F5F9]">REVA University</span>
-                  </div>
-                  <div className="bg-[#1B2438] p-3 rounded-xl border border-white/[0.06]">
-                    <span className="text-[10px] uppercase font-mono text-[#94A3B8] block">Foundation</span>
-                    <span className="text-xs font-semibold text-[#F1F5F9]">NMIT (Diploma CSE)</span>
-                  </div>
-                  <div className="bg-[#1B2438] p-3 rounded-xl border border-white/[0.06]">
-                    <span className="text-[10px] uppercase font-mono text-[#94A3B8] block">Specialization</span>
-                    <span className="text-xs font-semibold text-[#7DD3FC]">Software & Web</span>
-                  </div>
-                </div>
 
+                </div>
               </div>
-            </div>
+            </Card3D>
           </motion.div>
 
           {/* Narrative & Interests */}
@@ -148,7 +154,7 @@ export default function About() {
             className="lg:col-span-7 flex flex-col space-y-6"
           >
             {/* Direct Prompt Introduction (Inter) */}
-            <div className="bg-[#151C2E] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4 relative shadow-lg shadow-black/20">
+            <div className="bg-[#151C2E]/85 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4 relative shadow-lg shadow-black/20">
               <div className="absolute top-4 right-4 text-white/5">
                 <Terminal className="w-12 h-12" />
               </div>

@@ -12,6 +12,7 @@ import {
   Flame
 } from 'lucide-react';
 import { journeyMilestones } from '../data/portfolioData';
+import Card3D from './Card3D';
 
 // Map icon string to Lucide component
 const MilestoneIcon = ({ name, className = "w-5 h-5" }) => {
@@ -29,7 +30,7 @@ const MilestoneIcon = ({ name, className = "w-5 h-5" }) => {
 
 export default function Journey() {
   return (
-    <section id="journey" className="relative py-24 sm:py-32 bg-[#0B1020] overflow-hidden font-sans">
+    <section id="journey" className="relative py-24 sm:py-32 bg-[#0B1020]/35 overflow-hidden font-sans">
       {/* Background ambient gradient lighting */}
       <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[#A78BFA]/8 blur-[140px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-[#7DD3FC]/8 blur-[130px] rounded-full pointer-events-none -z-10" />
@@ -97,7 +98,8 @@ export default function Journey() {
                   <div className={`w-full lg:w-[calc(50%-48px)] ${
                     isEven ? 'lg:mr-auto' : 'lg:ml-auto'
                   }`}>
-                    <div className="rounded-2xl p-5 sm:p-6 bg-[#151C2E] backdrop-blur-xl border border-white/10 hover:border-white/20 transition-all duration-300 shadow-xl shadow-black/20 group">
+                    <Card3D intensity={6} className="rounded-2xl">
+                      <div className="rounded-2xl p-5 sm:p-6 bg-[#151C2E]/85 backdrop-blur-xl border border-white/10 hover:border-white/20 transition-all duration-300 shadow-xl shadow-black/25 group">
                       
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-2">
@@ -125,7 +127,8 @@ export default function Journey() {
                         {item.description}
                       </p>
 
-                    </div>
+                      </div>
+                    </Card3D>
                   </div>
 
                 </motion.div>

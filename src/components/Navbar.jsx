@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Move3d } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 const navItems = [
@@ -13,14 +13,17 @@ const navItems = [
   { name: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onEnter3D }) {
   const [activeSection, setActiveSection] = useState('home');
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)));
 
       // Section active detection
       const sections = navItems.map(item => item.href.substring(1));
@@ -69,12 +72,17 @@ export default function Navbar() {
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className={`pointer-events-auto w-full max-w-6xl mx-auto rounded-2xl transition-all duration-300 px-4 sm:px-6 py-3 flex items-center justify-between border ${
+        className={`relative overflow-hidden pointer-events-auto w-full max-w-6xl mx-auto rounded-2xl transition-all duration-300 px-4 sm:px-6 py-3 flex items-center justify-between border ${
           scrolled
             ? 'bg-[#0B1020]/85 backdrop-blur-xl border-white/[0.08] shadow-2xl shadow-black/50 ring-1 ring-white/5'
             : 'bg-[#0B1020]/45 backdrop-blur-md border-white/[0.08]'
         }`}
       >
+        {/* Scroll Progress Bar */}
+        <div
+          className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#A78BFA] via-[#C4B5FD] to-[#7DD3FC] transition-[width] duration-150"
+          style={{ width: `${scrollProgress}%` }}
+        />
         {/* Brand Monogram */}
         <a
           href="#home"
@@ -130,7 +138,17 @@ export default function Navbar() {
         </div>
 
         {/* Action Button & Mobile Toggle (Inter) */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          {onEnter3D && (
+            <button
+              onClick={onEnter3D}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono text-[#7DD3FC] hover:text-white bg-[#151C2E]/80 hover:bg-[#1B2438] border border-[#7DD3FC]/30 hover:border-[#7DD3FC]/60 transition-all duration-300"
+              title="Enter interactive 3D space view"
+            >
+              <Move3d className="w-3.5 h-3.5" />
+              <span>3D</span>
+            </button>
+          )}
           <button
             onClick={() => scrollTo('#contact')}
             className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-gradient-to-r from-[#A78BFA] to-[#818CF8] hover:from-[#9677FA] hover:to-[#6366F1] text-white shadow-lg shadow-[#A78BFA]/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] group"
@@ -181,6 +199,18 @@ export default function Navbar() {
               })}
 
               <div className="pt-3 mt-2 border-t border-white/10 flex flex-col gap-2">
+                {onEnter3D && (
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onEnter3D();
+                    }}
+                    className="w-full py-2.5 rounded-xl text-center text-sm font-mono bg-[#1B2438] text-[#7DD3FC] border border-[#7DD3FC]/30 flex items-center justify-center gap-2"
+                  >
+                    <Move3d className="w-4 h-4" />
+                    <span>Explore 3D Space</span>
+                  </button>
+                )}
                 <button
                   onClick={() => scrollTo('#contact')}
                   className="w-full py-2.5 rounded-xl text-center text-sm font-medium bg-gradient-to-r from-[#A78BFA] to-[#818CF8] text-white shadow-md shadow-[#A78BFA]/20"

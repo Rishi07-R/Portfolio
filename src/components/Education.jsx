@@ -6,10 +6,11 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { educationData } from '../data/portfolioData';
+import Card3D from './Card3D';
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-24 sm:py-32 bg-[#0E1426] overflow-hidden font-sans">
+    <section id="education" className="relative py-24 sm:py-32 bg-[#0E1426]/35 overflow-hidden font-sans">
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 right-0 w-[450px] h-[450px] bg-[#A78BFA]/8 blur-[130px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 left-10 w-[400px] h-[400px] bg-[#7DD3FC]/8 blur-[120px] rounded-full pointer-events-none -z-10" />
@@ -77,7 +78,8 @@ export default function Education() {
                   <div className={`w-full sm:w-[calc(50%-40px)] pl-12 sm:pl-0 ${
                     isEven ? 'sm:mr-auto sm:text-right' : 'sm:ml-auto sm:text-left'
                   }`}>
-                    <div className="relative rounded-3xl p-6 sm:p-8 bg-[#151C2E] backdrop-blur-xl border border-white/10 hover:border-white/20 transition-all duration-300 shadow-xl shadow-black/20 group">
+                    <Card3D intensity={6} className="rounded-3xl">
+                      <div className="relative rounded-3xl p-6 sm:p-8 bg-[#151C2E]/85 backdrop-blur-xl border border-white/10 hover:border-white/20 transition-all duration-300 shadow-xl shadow-black/25 group">
                       
                       {/* Top Status & Badge */}
                       <div className={`flex items-center gap-2 mb-3 flex-wrap ${
@@ -131,7 +133,8 @@ export default function Education() {
                         ))}
                       </div>
 
-                    </div>
+                      </div>
+                    </Card3D>
                   </div>
 
                 </motion.div>

@@ -18,7 +18,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-[#070A14] border-t border-white/[0.06] pt-16 pb-12 overflow-hidden text-[#94A3B8] font-sans">
+    <footer className="relative bg-[#070A14]/85 backdrop-blur-xl border-t border-white/[0.06] pt-16 pb-12 overflow-hidden text-[#94A3B8] font-sans">
       {/* Ambient background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-32 bg-[#A78BFA]/5 blur-[100px] pointer-events-none" />
 
