@@ -16,8 +16,9 @@ Designed with a Midnight Luxury aesthetic featuring deep midnight navy backgroun
   - **Diploma**: Computer Science and Engineering at **Nitte Meenakshi Institute of Technology** (Completed).
 - **Featured Projects**:
   1. **Donation Management System**: Live on Vercel (`https://donation-management-system-sandy.vercel.app/`), built with React, Vite, and Supabase.
-  2. **SkillSwap**: Peer-to-peer knowledge exchange platform concept created with Google Antigravity.
-  3. **IPL Ticket Booking System**: Stadium ticketing application concept with Node.js and Supabase integration.
+  2. **VoxRead**: Intelligent Assistive Reading & Auditory Study Companion, live on Vercel (`https://vox-read-five.vercel.app`), built with React, Vite, Web Speech API, Piper WASM, PDF.js, and Chrome AI.
+  3. **SkillSwap**: Peer-to-peer knowledge exchange platform concept created with Google Antigravity.
+  4. **IPL Ticket Booking System**: Stadium ticketing application concept with Node.js and Supabase integration.
 - **Interactive Modals & Contact**:
   - Interactive **Resume Modal** with clean CV formatting and print/PDF download.
   - Contact Form with live validation, realistic submission state, and mail client fallback.

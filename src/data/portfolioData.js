@@ -77,6 +77,29 @@ export const projectsData = [
   },
   {
     id: "02",
+    title: "VoxRead",
+    subtitle: "Intelligent Assistive Reading & Auditory Study Companion",
+    description: "A client-side assistive reading, cross-lingual study, and Text-to-Speech (TTS) web application transforming campus PDFs, tables, and STEM formulas into synchronized audio directly in the browser.",
+    longDescription: "Built for Campus Accessibility & Inclusion, VoxRead combines local PDF/DOCX parsing, hybrid OS & Piper VITS WASM neural voices, cross-lingual translation, 3-mode summarization, grounded BM25 Q&A, and dyslexia-friendly reading modes with zero backend servers.",
+    tags: ["React", "Vite", "Tailwind CSS", "Web Speech API", "Piper WASM", "PDF.js", "Chrome AI", "Supabase"],
+    category: "AI & Accessibility",
+    features: [
+      "Local PDF, DOCX, TXT & Markdown parsing (PDF.js & Mammoth)",
+      "Hybrid TTS: OS Natural voices & Piper VITS WASM neural speech",
+      "Smart STEM, math notation & timetable-to-speech normalization",
+      "Cross-lingual translation, 3-mode summarizer & BM25 Ask Doubts",
+      "Synchronized karaoke highlighting, waveform & Bionic Reading",
+      "Dyslexia reading ruler, 4 WCAG themes & offline .wav export"
+    ],
+    liveUrl: "https://vox-read-five.vercel.app",
+    githubUrl: "https://github.com/Rishi07-R/VoxRead",
+    status: "Live & Deployed",
+    badgeColor: "cyan",
+    accentColor: "#7DD3FC",
+    highlightStat: "Live on Vercel"
+  },
+  {
+    id: "03",
     title: "SkillSwap",
     subtitle: "Peer-to-Peer Knowledge Exchange Ecosystem",
     description: "A skill-sharing platform concept designed to connect people who want to exchange knowledge, teach skills, and learn from one another.",
@@ -100,7 +123,7 @@ export const projectsData = [
     highlightStat: "Antigravity Concept"
   },
   {
-    id: "03",
+    id: "04",
     title: "IPL Ticket Booking System",
     subtitle: "Interactive Sports Ticketing Application Concept",
     description: "A web development project based on an IPL ticket booking experience, exploring frontend development, application structure, and backend integration.",
